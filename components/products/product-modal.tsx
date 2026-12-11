@@ -155,6 +155,9 @@ const FULL_ELECTRICAL_SUBHEADER_IDS = new Set([
 /** Cut-out fuse datasheet — exact columns from the engineering table. */
 const CUTOUT_TECH_IDS = new Set(["cutout-fuse-24-36"]);
 
+/** Hollow-core transformer bushing — Type / Ur / Ir / PF / BIL / CD / Arc / Weight. */
+const BUSHING_TECH_IDS = new Set(["hollow-core-insulator"]);
+
 const CUTOUT_BODY_COLUMNS = [
   "ratedVoltage",
   "ratedCurrent",
@@ -167,9 +170,22 @@ const CUTOUT_BODY_COLUMNS = [
   "mechanicalDurability",
 ] as const satisfies ReadonlyArray<keyof TechnicalRow>;
 
+const BUSHING_BODY_COLUMNS = [
+  "ratedVoltage",
+  "ratedCurrent",
+  "wetWithstand",
+  "impulseWithstand",
+  "minimumCreepage",
+  "arcingDistance",
+  "weight",
+] as const satisfies ReadonlyArray<keyof TechnicalRow>;
+
 function techBodyColumns(productId: string): readonly (keyof TechnicalRow)[] {
   if (CUTOUT_TECH_IDS.has(productId)) {
     return [...CUTOUT_BODY_COLUMNS];
+  }
+  if (BUSHING_TECH_IDS.has(productId)) {
+    return [...BUSHING_BODY_COLUMNS];
   }
   if (FULL_ELECTRICAL_SUBHEADER_IDS.has(productId)) {
     return [...TECH_CORE_COLUMNS, ...TECH_FULL_ELECTRICAL, "weight"];
@@ -479,11 +495,96 @@ function TechnicalDataTable({ product }: { product: ProductSpec }) {
   const dict = getDictionarySync(locale);
   const rows = buildTechRows(product);
   const isCutout = CUTOUT_TECH_IDS.has(product.id);
+  const isBushing = BUSHING_TECH_IDS.has(product.id);
   const fullElectrical =
-    !isCutout && FULL_ELECTRICAL_SUBHEADER_IDS.has(product.id);
-  const hasSwitching = !isCutout && !fullElectrical;
+    !isCutout && !isBushing && FULL_ELECTRICAL_SUBHEADER_IDS.has(product.id);
+  const hasSwitching = !isCutout && !isBushing && !fullElectrical;
   const bodyColumns = techBodyColumns(product.id);
   const rowSpan = fullElectrical || isCutout ? 2 : 1;
+
+  if (isBushing) {
+    return (
+      <ScrollPan
+        ariaLabel={`${product.name} ${dict.productsUi.technicalDataSuffix}`}
+        fadeFrom="from-card"
+        className="rounded-2xl border border-border/70"
+        passVerticalScroll
+      >
+        <table className={cn(techTableClass, "min-w-[980px]")}>
+          <thead>
+            <tr>
+              <th scope="col" className={techTableHeadStickyClass}>
+                {th.type}
+              </th>
+              <th scope="col" className={techTableHeadCellClass}>
+                Rated Voltage [kV]
+              </th>
+              <th scope="col" className={techTableHeadCellClass}>
+                Rated Current [A]
+              </th>
+              <th scope="col" className={techTableHeadCellClass}>
+                PF [kV]
+              </th>
+              <th scope="col" className={techTableHeadCellClass}>
+                BIL [kV]
+              </th>
+              <th scope="col" className={techTableHeadCellClass}>
+                CD [mm]
+              </th>
+              <th scope="col" className={techTableHeadCellClass}>
+                Arcing distance [mm]
+              </th>
+              <th scope="col" className={techTableHeadCellClass}>
+                Weight [kg]
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, idx) => {
+              const isLast = idx === rows.length - 1;
+              return (
+                <tr
+                  key={`${row.code || "empty"}-${idx}`}
+                  className="bg-background"
+                >
+                  <td
+                    className={cn(
+                      techTableBodyStickyClass,
+                      !isLast && "border-b border-border/70",
+                    )}
+                  >
+                    {row.code || (
+                      <span className="text-muted-foreground/50">—</span>
+                    )}
+                  </td>
+                  {bodyColumns.map((key, i) => {
+                    const value = row.technical?.[key];
+                    return (
+                      <td
+                        key={key}
+                        className={cn(
+                          techTableBodyCellClass,
+                          i !== bodyColumns.length - 1 &&
+                            "border-e border-border/70",
+                          !isLast && "border-b border-border/70",
+                        )}
+                      >
+                        {value && value.trim().length > 0 ? (
+                          value
+                        ) : (
+                          <span className="text-muted-foreground/50">—</span>
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </ScrollPan>
+    );
+  }
 
   if (isCutout) {
     return (

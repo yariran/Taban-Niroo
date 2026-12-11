@@ -15,23 +15,12 @@ import { cn } from "@/lib/utils";
 /**
  * Vision, Values & Mission — the "why" chapter of the Company page.
  *
- * The three statements below are taken from the Company Profile
- * (2025-2026). Values reuse the five culture principles named in the
- * same document ("Excellence in Innovation, Leadership by Example,
- * Integrity and Transparency, client focus, employee-centred approach")
- * — keep the labels intact unless the brand document changes.
+ * One switchyard photograph is the section BACKGROUND (not three plates).
+ * Vision / Mission / Values stay as labelled text blocks on top of it.
+ * The scrim is lighter in the heading band so the yard reads through,
+ * then closes behind the denser Vision / Mission / Values copy.
  *
- * Layout mirrors the editorial vocabulary already used by
- * `WhyTabanSection`: eyebrow + display heading, then a hairline-divided
- * list. Vision and Mission read as two long-form statements; Values sit
- * underneath as a numbered grid.
- *
- * The client's switchyard photograph is the section's BACKGROUND, not a
- * plate inside it — it was a contained figure first, and the ground reads
- * better: the headline's literal subject sits behind the headline instead
- * of being announced twice. Legibility is carried by the gradient scrim in
- * the markup below, which is keyed to the `background` token so the text
- * tokens keep their designed contrast in both themes.
+ * Statements are from the Company Profile (2025-2026).
  */
 
 type Value = {
@@ -153,65 +142,18 @@ export function VisionValuesSection({ cms }: { cms?: ContentBlock } = {}) {
       aria-labelledby="vision-heading"
     >
       {/*
-        The photograph is the chapter's ground, not an illustration in it.
+        One photograph for the whole chapter — background, not a figure.
 
-        `alt=""`: as a background it is decorative. A screen reader reaching
-        this section should hear the eyebrow and the heading, not a sentence
-        about corona rings read out before them.
+        `alt=""`: decorative ground. The eyebrow and heading carry the
+        announcement; a screen reader should not hear a corona-ring caption
+        first.
 
-        The scrim is what makes this legible, and it is a GRADIENT because
-        the text is not evenly distributed. Only the eyebrow and the display
-        heading sit in the upper band, so the photograph is allowed to come
-        through there; Vision, Mission and the five values are a long run of
-        small type lower down, and the scrim closes to near-opaque behind
-        them. It is keyed to `background` rather than to black or white so
-        every existing text token keeps the contrast it was designed for in
-        both themes — see the measured figures in the section note below.
-
-        Dark mode needs the heavier hand: the photograph is a pale dusk sky,
-        so a light scrim over it stays light and the dark theme's near-white
-        type would be reading against a mid-grey.
-
-        Measured on the rendered pixels at 1440, after the reshape below
-        (modal background colour of each text block's own box, against its
-        computed colour):
-
-                        light    dark    floor
-          eyebrow        4.92    8.11     4.5
-          headline      14.82   13.78     3    (large)
-          vision body    5.68    7.32     4.5
-          value body     5.77    6.86     4.5
-
-        At 375 the two tiers that sit directly on the photograph band come
-        to 8.46 (eyebrow) and 13.37 (heading), measured the same way.
-
-        A note on the method, because it bit once: the background of a crop
-        is its luminance PERCENTILE, not its modal colour. The mode is the
-        background only while the glyphs are a minority of the pixels, and
-        a large bold heading on a phone is not — sampled that way the mobile
-        heading reported a white background and a 1.11 ratio, which was the
-        type measuring itself.
-
-        The eyebrow is the tier with the least headroom and the one to
-        re-measure first if these stops are ever reopened: small gold type,
-        sitting in the band where the scrim is thinnest, with the crop
-        moving under it as the viewport changes. The heading will pass
-        whatever happens — it only owes 3:1.
+        Scrim is lighter than the previous wash so the blue sky and posts
+        stay visible in the heading band, then closes behind Vision /
+        Mission / Values where the type runs dense. Keyed to `background`
+        so both themes keep designed contrast.
       */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        {/*
-          The photograph covers the whole section from `md` up, and only a
-          band at the top below it.
-
-          `object-cover` fills the box by scaling to its LONGER side, and on
-          a phone this section is 375 wide by about 1820 tall. A 4:3 frame
-          covering that is scaled 1.6x by height, which leaves roughly a
-          sixth of its width on screen — a vertical slice of one insulator,
-          magnified past the point where it reads as a switchyard at all.
-          Capping the band at 22rem puts the crop back near the frame's own
-          proportions, and the mask fades its lower edge out instead of
-          ending on a seam.
-        */}
         <div className="absolute inset-x-0 top-0 h-[22rem] [mask-image:linear-gradient(to_bottom,black_62%,transparent)] md:inset-0 md:h-auto md:[mask-image:none]">
           <Image
             src={plate}
@@ -219,44 +161,16 @@ export function VisionValuesSection({ cms }: { cms?: ContentBlock } = {}) {
             fill
             sizes="100vw"
             quality={88}
-            /*
-              The source is a phone frame of a dusk yard: low contrast and
-              low saturation before anything is laid over it. Under a scrim
-              it stopped reading as a photograph and started reading as a
-              smudge, so it gets its own grade here. This is the picture's
-              own correction, deliberately separate from the scrim above —
-              the scrim's job is contrast for the type, this one's is
-              legibility for the subject.
-            */
-            className="object-cover object-[center_28%] [filter:contrast(1.14)_saturate(1.2)]"
+            className="object-cover object-[center_22%] [filter:contrast(1.1)_saturate(1.22)_brightness(1.08)]"
           />
         </div>
         {/*
-          TWO scrims, because the text is not spread evenly over the frame.
-
-          A single even scrim was tried first and it was the wrong shape: to
-          protect the densest line of small type it had to be closed
-          everywhere, so the photograph was washed out everywhere — including
-          the whole right-hand half of the heading band, where nothing is
-          printed at all.
-
-          So: the VERTICAL one carries the section's own shape. It barely
-          touches the heading band and closes to near-opaque by the time the
-          Vision and Mission columns start, because from there down every
-          line is small type running the full width.
-
-          The HORIZONTAL one lives only in the heading band and only on the
-          reading side. The heading is capped at `max-w-3xl`, so beyond it
-          there is open frame, and that is where the photograph is let
-          through almost untouched.
-
-          The two multiply where they overlap. Behind the eyebrow — the tier
-          with the least headroom — they still come to roughly the same
-          cover as the flat scrim did, so its contrast is unchanged; out on
-          the open side the cover drops to about a third.
+          Light scrim: photograph stays visible through the heading band;
+          opacity only rises where Vision / Mission / Values type is dense.
+          Horizontal wash only on the reading edge of the title.
         */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background/15 via-background/90 via-[38%] to-background/[0.97] dark:from-background/30 dark:via-background/[0.94] dark:via-[38%] dark:to-background/[0.98]" />
-        <div className="absolute inset-x-0 top-0 h-[42%] bg-gradient-to-r from-background/75 via-background/45 via-[52%] to-transparent dark:from-background/80 dark:via-background/50" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/40 via-[36%] to-background/[0.92] dark:from-background/10 dark:via-background/55 dark:via-[36%] dark:to-background/[0.94]" />
+        <div className="absolute inset-x-0 top-0 h-[38%] bg-gradient-to-r from-background/45 via-background/15 via-[45%] to-transparent dark:from-background/50 dark:via-background/18" />
       </div>
 
       <div className="px-6 py-20 md:px-12 md:py-24 lg:px-20 lg:py-28">
@@ -305,11 +219,7 @@ export function VisionValuesSection({ cms }: { cms?: ContentBlock } = {}) {
                 key={value.number}
                 className="grid gap-2 border-t border-border py-6 md:grid-cols-[4rem_minmax(0,14rem)_minmax(0,1fr)] md:items-baseline md:gap-8 md:py-7"
               >
-                {/* Undiluted: `/70` measured 3.06:1 light / 4.13:1 dark on
-                    12px, both under the 4.5 floor. `--muted-foreground` is
-                    already the de-emphasis tier — thinning it further just
-                    invented a second, failing one. */}
-                <span className="font-mono text-xs text-muted-foreground tabular">
+                <span className="font-mono text-xs tabular text-muted-foreground">
                   {value.number}
                 </span>
                 <h3 className="text-base font-medium text-brand-heading md:text-lg">

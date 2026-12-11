@@ -545,7 +545,22 @@ const FULL_ELECTRICAL_SUBHEADER_IDS = new Set([
   "suspension-tension-24-36",
 ]);
 
+const BUSHING_TECH_IDS = new Set(["hollow-core-insulator"]);
+
+const BUSHING_BODY_COLUMNS = [
+  "ratedVoltage",
+  "ratedCurrent",
+  "wetWithstand",
+  "impulseWithstand",
+  "minimumCreepage",
+  "arcingDistance",
+  "weight",
+] as const;
+
 function techBodyColumns(productId: string) {
+  if (BUSHING_TECH_IDS.has(productId)) {
+    return [...BUSHING_BODY_COLUMNS] as const;
+  }
   if (FULL_ELECTRICAL_SUBHEADER_IDS.has(productId)) {
     return [...TECH_CORE_COLUMNS, ...TECH_FULL_ELECTRICAL, "weight"] as const;
   }
@@ -555,10 +570,85 @@ function techBodyColumns(productId: string) {
 function ProductTechnicalTable({ product }: { product: Product }) {
   const th = techHeaders();
   const rows = product.variants ?? [];
-  const fullElectrical = FULL_ELECTRICAL_SUBHEADER_IDS.has(product.id);
-  const hasSwitching = !fullElectrical;
+  const isBushing = BUSHING_TECH_IDS.has(product.id);
+  const fullElectrical =
+    !isBushing && FULL_ELECTRICAL_SUBHEADER_IDS.has(product.id);
+  const hasSwitching = !isBushing && !fullElectrical;
   const bodyColumns = techBodyColumns(product.id);
   const rowSpan = fullElectrical ? 2 : 1;
+
+  if (isBushing) {
+    return (
+      <table className={cn(techTableClass, "min-w-[980px] tabular")}>
+        <thead>
+          <tr>
+            <th scope="col" className={techTableHeadStickyClass}>
+              {th.type}
+            </th>
+            <th scope="col" className={techTableHeadCellClass}>
+              Rated Voltage [kV]
+            </th>
+            <th scope="col" className={techTableHeadCellClass}>
+              Rated Current [A]
+            </th>
+            <th scope="col" className={techTableHeadCellClass}>
+              PF [kV]
+            </th>
+            <th scope="col" className={techTableHeadCellClass}>
+              BIL [kV]
+            </th>
+            <th scope="col" className={techTableHeadCellClass}>
+              CD [mm]
+            </th>
+            <th scope="col" className={techTableHeadCellClass}>
+              Arcing distance [mm]
+            </th>
+            <th scope="col" className={techTableHeadCellClass}>
+              Weight [kg]
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, idx) => {
+            const isLast = idx === rows.length - 1;
+            const tech = row.technical;
+            return (
+              <tr key={row.code} className="bg-background">
+                <td
+                  className={cn(
+                    techTableBodyStickyClass,
+                    !isLast && "border-b border-border/70",
+                  )}
+                >
+                  {row.code}
+                </td>
+                {bodyColumns.map((key, i) => {
+                  const value = tech?.[key];
+                  return (
+                    <td
+                      key={key}
+                      className={cn(
+                        techTableBodyCellClass,
+                        i !== bodyColumns.length - 1 &&
+                          "border-e border-border/70",
+                        !isLast && "border-b border-border/70",
+                      )}
+                    >
+                      {value && value.trim().length > 0 ? (
+                        value
+                      ) : (
+                        <span className="text-muted-foreground/50">—</span>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    );
+  }
 
   return (
     <table

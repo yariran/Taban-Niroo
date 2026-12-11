@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-09-23T12:37:42.052Z",
+  "updatedAt": "2026-12-11T15:12:13.031Z",
   "products": [
     {
       "id": "suspension-tension-24-36",
@@ -3292,43 +3292,156 @@
     },
     {
       "id": "line-post-cross-arm",
-      "name": "Line Post Insulator (Cross-Arm)",
+      "name": "24–230 kV Silicone Cross Arm Insulator",
       "family": "Silicone Composite Insulators",
       "subFamily": {
         "en": "Composite Post",
         "fa": "اتکایی کامپوزیتی"
       },
-      "catalogueRef": "Cross-arm line post",
+      "catalogueRef": "DPL175 · DPL204 · DPL325 · DPL650 · DPL1050 — Cross-arm PI series",
       "summary": {
-        "en": "Insulated cross-arm geometry for compact line configurations. Enables voltage upgrades inside existing corridors and reduces right-of-way requirements.",
-        "fa": "هندسهٔ Cross-Arm عایق برای پیکربندی خطوط فشرده. ارتقای ولتاژ را درون دالان موجود ممکن می‌کند و نیاز به حریم خط را کاهش می‌دهد."
+        "en": "Silicone composite cross-arm insulator for compact 24–230 kV line configurations. Alternating shed profile with pin-type mechanical ratings; enables voltage upgrades inside existing corridors.",
+        "fa": "مقرهٔ Cross-Arm کامپوزیتی سیلیکونی برای پیکربندی فشردهٔ خطوط 24–230 kV. پروفیل چترک متناوب با کلاس مکانیکی Pin-Type؛ ارتقای ولتاژ را درون دالان موجود ممکن می‌کند."
       },
       "applications": {
-        "en": "Compact lines · Urban & forest ROW",
-        "fa": "خطوط فشرده · حریم شهری و جنگلی"
+        "en": "Compact lines · Cross-arm · Urban & forest ROW",
+        "fa": "خطوط فشرده · Cross-Arm · حریم شهری و جنگلی"
       },
-      "voltageClass": "20 · 33 · 63 kV",
+      "voltageClass": "24 · 36 · 63 · 132 · 230 kV",
       "standard": "IEC 61109 · IEC 62217",
       "image": null,
+      "drawing": "/images/product-drawings/drawing-silicone-cross-arm-24-230.png",
       "order": 32,
       "variants": [
         {
-          "code": "DPL 20 CA",
-          "voltage": "20 kV",
-          "notes": "Cross-arm class"
+          "code": "DPL175-700-10PI",
+          "voltage": "24 kV",
+          "sectionLength": "570±15 mm",
+          "creepage": "1000 mm",
+          "technical": {
+            "ratedVoltage": "24",
+            "sml": "10",
+            "sectionLength": "570±15",
+            "arcingDistance": "360",
+            "shedDiameter": "140/115",
+            "minimumCreepage": "1000",
+            "impulseWithstand": "175",
+            "wetWithstand": "70"
+          }
         },
         {
-          "code": "DPL 33 CA",
-          "voltage": "33 kV",
-          "notes": "Cross-arm class"
+          "code": "DPL204-1175-10PI",
+          "voltage": "36 kV",
+          "sectionLength": "500±15 mm",
+          "creepage": "1240 mm",
+          "technical": {
+            "ratedVoltage": "36",
+            "sml": "10",
+            "sectionLength": "500±15",
+            "arcingDistance": "450",
+            "shedDiameter": "140/115",
+            "minimumCreepage": "1240",
+            "impulseWithstand": "204",
+            "wetWithstand": "75"
+          }
         },
         {
-          "code": "DPL 63 CA",
+          "code": "DPL325-2560-10PI",
           "voltage": "63 kV",
-          "notes": "Cross-arm class"
+          "sectionLength": "770±15 mm",
+          "creepage": "2560 mm",
+          "technical": {
+            "ratedVoltage": "63",
+            "sml": "10",
+            "sectionLength": "770±15",
+            "arcingDistance": "690",
+            "shedDiameter": "230/195",
+            "minimumCreepage": "2560",
+            "impulseWithstand": "325",
+            "wetWithstand": "180"
+          }
+        },
+        {
+          "code": "DPL325-2560-12.5PI",
+          "voltage": "63 kV",
+          "sectionLength": "770±15 mm",
+          "creepage": "2560 mm",
+          "technical": {
+            "ratedVoltage": "63",
+            "sml": "12.5",
+            "sectionLength": "770±15",
+            "arcingDistance": "690",
+            "shedDiameter": "230/195",
+            "minimumCreepage": "2560",
+            "impulseWithstand": "325",
+            "wetWithstand": "180"
+          }
+        },
+        {
+          "code": "DPL650-6200-10PI",
+          "voltage": "132 kV",
+          "sectionLength": "1500±15 mm",
+          "creepage": "6200 mm",
+          "technical": {
+            "ratedVoltage": "132",
+            "sml": "10",
+            "sectionLength": "1500±15",
+            "arcingDistance": "1410",
+            "shedDiameter": "230/195",
+            "minimumCreepage": "6200",
+            "impulseWithstand": "650",
+            "wetWithstand": "275"
+          }
+        },
+        {
+          "code": "DPL650-6200-12.5PI",
+          "voltage": "132 kV",
+          "sectionLength": "1500±15 mm",
+          "creepage": "6200 mm",
+          "technical": {
+            "ratedVoltage": "132",
+            "sml": "12.5",
+            "sectionLength": "1500±15",
+            "arcingDistance": "1410",
+            "shedDiameter": "230/195",
+            "minimumCreepage": "6200",
+            "impulseWithstand": "650",
+            "wetWithstand": "275"
+          }
+        },
+        {
+          "code": "DPL1050-9860-8PI",
+          "voltage": "230 kV",
+          "sectionLength": "2300±15 mm",
+          "creepage": "9860 mm",
+          "technical": {
+            "ratedVoltage": "230",
+            "sml": "8",
+            "sectionLength": "2300±15",
+            "arcingDistance": "2180",
+            "shedDiameter": "230/195",
+            "minimumCreepage": "9860",
+            "impulseWithstand": "1050",
+            "wetWithstand": "460"
+          }
+        },
+        {
+          "code": "DPL1050-9860-12.5PI",
+          "voltage": "230 kV",
+          "sectionLength": "2300±15 mm",
+          "creepage": "9860 mm",
+          "technical": {
+            "ratedVoltage": "230",
+            "sml": "12.5",
+            "sectionLength": "2300±15",
+            "arcingDistance": "2180",
+            "shedDiameter": "230/195",
+            "minimumCreepage": "9860",
+            "impulseWithstand": "1050",
+            "wetWithstand": "460"
+          }
         }
-      ],
-      "hidden": true
+      ]
     },
     {
       "id": "line-post-pivot-type",
@@ -3969,26 +4082,251 @@
     },
     {
       "id": "hollow-core-insulator",
-      "name": "",
+      "name": "12–63 kV Hollow Core Transformer Bushing",
       "family": "Transformer Bushings",
       "subFamily": {
         "en": "Hollow Core",
         "fa": "Hollow Core"
       },
-      "catalogueRef": "Hollow core insulator",
+      "catalogueRef": "DPL12 · DPL24 · DPL36 · DPL63 — 630–3150 A",
       "summary": {
-        "en": "Silicone-housed hollow core insulator for instrument transformers, circuit breakers and bushings. Explosion-resistant profile with homogeneous electrical field distribution.",
-        "fa": "مقرهٔ Hollow Core با محفظهٔ سیلیکونی برای ترانسفورماتور اندازه‌گیری، دیژنکتور و بوشینگ. پروفیل مقاوم در برابر انفجار با توزیع یکنواخت میدان الکتریکی."
+        "en": "Hollow-core transformer bushing for 12–63 kV service, rated 630–3150 A. Silicone-housed tube with type-tested power-frequency and BIL performance for transformer and switchgear interfaces.",
+        "fa": "بوشینگ Hollow Core ترانسفورماتور برای سرویس 12–63 kV با جریان نامی 630–3150 A. لوله با محفظهٔ سیلیکونی و عملکرد تست‌شدهٔ فرکانس قدرت و BIL برای رابط ترانسفورماتور و سوئیچ‌گیر."
       },
       "applications": {
-        "en": "Instrument transformers · Circuit breakers",
-        "fa": "ترانسفورماتور اندازه‌گیری · دیژنکتور"
+        "en": "Power transformers · Switchgear · Station interface",
+        "fa": "ترانسفورماتور قدرت · سوئیچ‌گیر · رابط پست"
       },
-      "voltageClass": "up to 420 kV",
-      "standard": "IEC 60137 · IEC 62155",
-      "image": "/images/new-release-hollow-core.jpg",
+      "voltageClass": "12 · 24 · 36 · 63 kV",
+      "standard": "IEC 60137",
+      "image": "/images/featured-hollow-core-bushing.jpg",
       "order": 41,
-      "hidden": true
+      "variants": [
+        {
+          "code": "DPL12-630",
+          "voltage": "12 kV",
+          "creepage": "500 mm",
+          "technical": {
+            "ratedVoltage": "12",
+            "ratedCurrent": "630",
+            "wetWithstand": "30",
+            "impulseWithstand": "75",
+            "minimumCreepage": "500",
+            "arcingDistance": "210",
+            "weight": "8"
+          }
+        },
+        {
+          "code": "DPL12-1250",
+          "voltage": "12 kV",
+          "creepage": "500 mm",
+          "technical": {
+            "ratedVoltage": "12",
+            "ratedCurrent": "1250",
+            "wetWithstand": "30",
+            "impulseWithstand": "75",
+            "minimumCreepage": "500",
+            "arcingDistance": "210",
+            "weight": "12"
+          }
+        },
+        {
+          "code": "DPL12-2000",
+          "voltage": "12 kV",
+          "creepage": "500 mm",
+          "technical": {
+            "ratedVoltage": "12",
+            "ratedCurrent": "2000",
+            "wetWithstand": "30",
+            "impulseWithstand": "75",
+            "minimumCreepage": "500",
+            "arcingDistance": "210",
+            "weight": "20"
+          }
+        },
+        {
+          "code": "DPL12-3150",
+          "voltage": "12 kV",
+          "creepage": "500 mm",
+          "technical": {
+            "ratedVoltage": "12",
+            "ratedCurrent": "3150",
+            "wetWithstand": "30",
+            "impulseWithstand": "75",
+            "minimumCreepage": "500",
+            "arcingDistance": "210",
+            "weight": "24"
+          }
+        },
+        {
+          "code": "DPL24-630",
+          "voltage": "24 kV",
+          "creepage": "830 mm",
+          "technical": {
+            "ratedVoltage": "24",
+            "ratedCurrent": "630",
+            "wetWithstand": "55",
+            "impulseWithstand": "125",
+            "minimumCreepage": "830",
+            "arcingDistance": "295",
+            "weight": "9"
+          }
+        },
+        {
+          "code": "DPL24-1250",
+          "voltage": "24 kV",
+          "creepage": "830 mm",
+          "technical": {
+            "ratedVoltage": "24",
+            "ratedCurrent": "1250",
+            "wetWithstand": "55",
+            "impulseWithstand": "125",
+            "minimumCreepage": "830",
+            "arcingDistance": "295",
+            "weight": "13"
+          }
+        },
+        {
+          "code": "DPL24-2000",
+          "voltage": "24 kV",
+          "creepage": "830 mm",
+          "technical": {
+            "ratedVoltage": "24",
+            "ratedCurrent": "2000",
+            "wetWithstand": "55",
+            "impulseWithstand": "125",
+            "minimumCreepage": "830",
+            "arcingDistance": "295",
+            "weight": "22"
+          }
+        },
+        {
+          "code": "DPL24-3150",
+          "voltage": "24 kV",
+          "creepage": "830 mm",
+          "technical": {
+            "ratedVoltage": "24",
+            "ratedCurrent": "3150",
+            "wetWithstand": "55",
+            "impulseWithstand": "125",
+            "minimumCreepage": "830",
+            "arcingDistance": "295",
+            "weight": "26"
+          }
+        },
+        {
+          "code": "DPL36-630",
+          "voltage": "36 kV",
+          "creepage": "1180 mm",
+          "technical": {
+            "ratedVoltage": "36",
+            "ratedCurrent": "630",
+            "wetWithstand": "77",
+            "impulseWithstand": "170",
+            "minimumCreepage": "1180",
+            "arcingDistance": "385",
+            "weight": "10"
+          }
+        },
+        {
+          "code": "DPL36-1250",
+          "voltage": "36 kV",
+          "creepage": "1180 mm",
+          "technical": {
+            "ratedVoltage": "36",
+            "ratedCurrent": "1250",
+            "wetWithstand": "77",
+            "impulseWithstand": "170",
+            "minimumCreepage": "1180",
+            "arcingDistance": "385",
+            "weight": "15"
+          }
+        },
+        {
+          "code": "DPL36-2000",
+          "voltage": "36 kV",
+          "creepage": "1180 mm",
+          "technical": {
+            "ratedVoltage": "36",
+            "ratedCurrent": "2000",
+            "wetWithstand": "77",
+            "impulseWithstand": "170",
+            "minimumCreepage": "1180",
+            "arcingDistance": "385",
+            "weight": "25"
+          }
+        },
+        {
+          "code": "DPL36-3150",
+          "voltage": "36 kV",
+          "creepage": "1180 mm",
+          "technical": {
+            "ratedVoltage": "36",
+            "ratedCurrent": "3150",
+            "wetWithstand": "77",
+            "impulseWithstand": "170",
+            "minimumCreepage": "1180",
+            "arcingDistance": "385",
+            "weight": "30"
+          }
+        },
+        {
+          "code": "DPL63-630",
+          "voltage": "63 kV",
+          "creepage": "1520 mm",
+          "technical": {
+            "ratedVoltage": "63",
+            "ratedCurrent": "630",
+            "wetWithstand": "105",
+            "impulseWithstand": "250",
+            "minimumCreepage": "1520",
+            "arcingDistance": "475",
+            "weight": "19"
+          }
+        },
+        {
+          "code": "DPL63-1250",
+          "voltage": "63 kV",
+          "creepage": "1520 mm",
+          "technical": {
+            "ratedVoltage": "63",
+            "ratedCurrent": "1250",
+            "wetWithstand": "105",
+            "impulseWithstand": "250",
+            "minimumCreepage": "1520",
+            "arcingDistance": "475",
+            "weight": "20"
+          }
+        },
+        {
+          "code": "DPL63-2000",
+          "voltage": "63 kV",
+          "creepage": "1520 mm",
+          "technical": {
+            "ratedVoltage": "63",
+            "ratedCurrent": "2000",
+            "wetWithstand": "105",
+            "impulseWithstand": "250",
+            "minimumCreepage": "1520",
+            "arcingDistance": "475",
+            "weight": "28"
+          }
+        },
+        {
+          "code": "DPL63-3150",
+          "voltage": "63 kV",
+          "creepage": "1520 mm",
+          "technical": {
+            "ratedVoltage": "63",
+            "ratedCurrent": "3150",
+            "wetWithstand": "105",
+            "impulseWithstand": "250",
+            "minimumCreepage": "1520",
+            "arcingDistance": "475",
+            "weight": "33"
+          }
+        }
+      ]
     },
     {
       "id": "outdoor-termination",
