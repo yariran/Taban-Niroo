@@ -16,6 +16,13 @@ type CountryShapeProps = {
   homeHeatGradientId: string;
   onSelect: (country: InteractiveCountryKey) => void;
   onEngage: (country: InteractiveCountryKey | null) => void;
+  /**
+   * Ready-made accessible label, built by the parent. Passed in rather than
+   * looked up here: ~170 of the ~180 atlas shapes are backdrop and return
+   * before they would need it, and a locale hook in this component would
+   * run for every one of them.
+   */
+  detailsLabel: string;
 };
 
 const transformStyle: CSSProperties = {
@@ -30,6 +37,7 @@ function CountryShapeComponent({
   isEngaged,
   activeHeatGradientId,
   homeHeatGradientId,
+  detailsLabel,
   onSelect,
   onEngage,
 }: CountryShapeProps) {
@@ -192,7 +200,7 @@ function CountryShapeComponent({
         onBlur={() => onEngage(null)}
         role="button"
         tabIndex={0}
-        aria-label={`Show ${countryKey} project details`}
+        aria-label={detailsLabel}
         aria-pressed={isActive}
       />
     </g>

@@ -217,6 +217,9 @@ export type Dictionary = {
     since: string;
     products: string;
     closeAria: string;
+    headquarters: string;
+    activeMarket: string;
+    showDetailsAria: string;
   };
   /** Home/section labels and image alternatives. */
   sections: {
@@ -528,6 +531,9 @@ export const en: Dictionary = {
     since: "Since",
     products: "Products",
     closeAria: "Close {name} details",
+    headquarters: "Headquarters",
+    activeMarket: "Active market",
+    showDetailsAria: "Show {name} project details",
   },
   sections: {
     builtFor: "Built for ",

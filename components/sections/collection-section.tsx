@@ -8,8 +8,11 @@ import { RevealUp } from "@/components/ui/reveal-words";
 import { BEAT, EVIDENCE, STATEMENT } from "@/lib/motion-roles";
 import type { ContentBlock } from "@/lib/cms-content";
 import { cmsText } from "@/lib/cms-resolve";
+import { useLocale } from "@/components/locale-link";
+import { getDictionarySync } from "@/lib/i18n/dictionary-catalog";
 
 export function CollectionSection({ cms }: { cms?: ContentBlock } = {}) {
+  const dict = getDictionarySync(useLocale());
   const eyebrow = cmsText(cms, "eyebrow", "Projects & Partners");
   const title = cmsText(cms, "title", "Global Partner Footprint");
   const body = cmsText(
@@ -18,13 +21,14 @@ export function CollectionSection({ cms }: { cms?: ContentBlock } = {}) {
     "International installations and partner collaborations across strategic markets in the Middle East, Africa, Europe, and South America.",
   );
   /*
-    Literals, not `cmsText`: `ContentBlock` is a fixed schema (eyebrow,
-    title, body, cta…) with no slot for these, and widening it would mean
-    a migration plus admin fields for six words. They match the map's own
-    labels, which are literals for the same reason.
+    Still not `cmsText` — `ContentBlock` has no slot for these and widening
+    it would mean a migration plus admin fields for six words. They now come
+    from the dictionary instead of being literals, which is where the map's
+    own copy of the same two labels lives, so the legend and the country
+    card cannot drift apart or sit in different languages.
   */
-  const legendHome = "Headquarters";
-  const legendMarket = "Active market";
+  const legendHome = dict.map.headquarters;
+  const legendMarket = dict.map.activeMarket;
 
   /*
     The figures come from the CMS where an editor has filled the block's

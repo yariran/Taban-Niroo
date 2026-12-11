@@ -273,6 +273,9 @@ export const fa: Dictionary = {
     since: "از سال",
     products: "محصولات",
     closeAria: "بستن جزئیات {name}",
+    headquarters: "دفتر مرکزی",
+    activeMarket: "بازار فعال",
+    showDetailsAria: "نمایش جزئیات پروژه‌های {name}",
   },
   sections: {
     builtFor: "ساخته‌شده برای ",
