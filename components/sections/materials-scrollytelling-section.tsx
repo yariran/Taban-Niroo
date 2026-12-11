@@ -57,47 +57,17 @@ type Step = {
   specs: readonly { label: string; value: string }[];
 };
 
-const STEP_META: readonly Omit<Step, "title" | "body">[] = [
-  {
-    id: "core",
-    num: "01",
-    readout: "ECR CORE",
-    specs: [
-      { label: "Function", value: "Load path" },
-      { label: "Grade", value: "ECR / FRP" },
-      { label: "Failure mode addressed", value: "Brittle fracture" },
-    ],
-  },
-  {
-    id: "housing",
-    num: "02",
-    readout: "HTV SILICONE HOUSING",
-    specs: [
-      { label: "Function", value: "Insulation + shedding" },
-      { label: "Property", value: "Hydrophobicity recovery" },
-      { label: "Standard", value: "IEC 62217" },
-    ],
-  },
-  {
-    id: "fittings",
-    num: "03",
-    readout: "GALVANISED FITTINGS",
-    specs: [
-      { label: "Function", value: "Attachment + field control" },
-      { label: "Protection", value: "Hot-dip galvanised" },
-      { label: "Verified to", value: "420 kV" },
-    ],
-  },
-  {
-    id: "junction",
-    num: "04",
-    readout: "TRIPLE JUNCTION",
-    specs: [
-      { label: "Result", value: "No moisture ingress" },
-      { label: "Eliminates", value: "PD pathway" },
-      { label: "Standard", value: "IEC 61109" },
-    ],
-  },
+/**
+ * Locale-independent part of each stage. `readout` and `specs` moved out to
+ * `MATERIALS_STEPS_COPY` — they are prose ("Function", "Failure mode
+ * addressed", "No moisture ingress"), and left here they rendered English
+ * on /fa. Designations and units inside the values stay Latin.
+ */
+const STEP_META: readonly Pick<Step, "id" | "num">[] = [
+  { id: "core", num: "01" },
+  { id: "housing", num: "02" },
+  { id: "fittings", num: "03" },
+  { id: "junction", num: "04" },
 ];
 
 function useMaterialsSteps(): readonly Step[] {
@@ -107,6 +77,8 @@ function useMaterialsSteps(): readonly Step[] {
     ...meta,
     title: copy[i]!.title,
     body: copy[i]!.body,
+    readout: copy[i]!.readout,
+    specs: copy[i]!.specs,
   }));
 }
 export function MaterialsScrollytellingSection({
