@@ -290,10 +290,10 @@
     font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif !important;
   }
 
-  /** Persian UI — Vazirmatn body (+ Estedad Latin fallback). */
+  /** Persian UI — Yekan Bakh (carries its own Latin; Inter behind it). */
   .font-fa {
-    font-family: var(--font-vazirmatn), var(--font-estedad), var(--font-inter),
-      ui-sans-serif, system-ui, sans-serif !important;
+    font-family: var(--font-yekan-bakh), var(--font-inter), ui-sans-serif,
+      system-ui, sans-serif !important;
   }
 
   .font-hero-slogan,
@@ -332,21 +332,13 @@
 
   :root[lang="fa"] .font-sans,
   :root[lang="fa"] .font-serif,
-  :root[lang="fa"] .font-display {
-    font-family: var(--font-vazirmatn), var(--font-estedad), var(--font-inter),
-      ui-sans-serif, system-ui, sans-serif !important;
-  }
-
+  :root[lang="fa"] .font-display,
   :root[lang="fa"] .font-hero-slogan,
   :root[lang="fa"] .font-headline,
-  :root[lang="fa"] .font-hero {
-    font-family: var(--font-estedad), var(--font-vazirmatn), ui-sans-serif,
-      system-ui, sans-serif !important;
-  }
-
+  :root[lang="fa"] .font-hero,
   :root[lang="fa"] .type-cinema {
-    font-family: var(--font-vazirmatn), var(--font-estedad), ui-sans-serif,
-      system-ui, sans-serif;
+    font-family: var(--font-yekan-bakh), var(--font-inter), ui-sans-serif,
+      system-ui, sans-serif !important;
   }
 
   /**
@@ -378,7 +370,7 @@
   :root[lang="fa"] .type-hig-lede,
   :root[lang="fa"] .type-hig-body,
   :root[lang="fa"] .type-hig-label {
-    font-family: var(--font-vazirmatn), -apple-system, ui-sans-serif,
+    font-family: var(--font-yekan-bakh), -apple-system, ui-sans-serif,
       system-ui, sans-serif;
   }
 

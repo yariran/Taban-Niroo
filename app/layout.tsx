@@ -10,7 +10,7 @@ import { getSiteUrl } from "@/lib/site-url";
 import { ORGANIZATION_SAME_AS, brandMark, hreflangAlternates, pageSeoCopy } from "@/lib/seo";
 import { getLocale } from "@/lib/i18n/get-dictionary";
 import { dirFor, localeHtmlLang, localeOg } from "@/lib/i18n";
-import { estedad, vazirmatnLocal } from "@/lib/fonts-fa";
+import { yekanBakh } from "@/lib/fonts-fa";
 import { inter, oswald } from "@/lib/fonts-latin";
 import "./globals.css";
 
@@ -223,7 +223,7 @@ export default async function RootLayout({
     <html
       lang={lang}
       dir={dir}
-      className={`${inter.variable} ${oswald.variable} ${estedad.variable} ${vazirmatnLocal.variable} ${locale === "fa" ? vazirmatnLocal.className : inter.className}`}
+      className={`${inter.variable} ${oswald.variable} ${yekanBakh.variable} ${locale === "fa" ? yekanBakh.className : inter.className}`}
       suppressHydrationWarning
     >
       {/*
