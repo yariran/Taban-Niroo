@@ -7,7 +7,7 @@ export const LOCALE_COOKIE = "tn_locale";
  * Public Persian locale. Keep `false` to park `/fa` (redirects to EN) while
  * the language control still shows «فارسی». Flip to `true` to re-enable.
  */
-export const FA_LOCALE_ENABLED = false;
+export const FA_LOCALE_ENABLED = true;
 
 /**
  * Persian blog. Blog posts are per-locale documents, not translations of each

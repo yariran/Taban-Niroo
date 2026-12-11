@@ -90,36 +90,84 @@ export const ENGINEERING_PATENTS_HEADER = {
 export const MATERIALS_STEPS_COPY = {
   en: [
     {
+      readout: "ECR CORE",
+      specs: [
+        { label: "Function", value: "Load path" },
+        { label: "Grade", value: "ECR / FRP" },
+        { label: "Failure mode addressed", value: "Brittle fracture" },
+      ],
       title: "ECR rod",
       body: "Electrical-grade, corrosion-resistant fibre-reinforced plastic core. This is the mechanical load path of the insulator — every kilonewton of line tension runs through it. ECR grade resists the brittle-fracture mechanism that ends the service life of ordinary FRP cores.",
     },
     {
+      readout: "HTV SILICONE HOUSING",
+      specs: [
+        { label: "Function", value: "Insulation + shedding" },
+        { label: "Property", value: "Hydrophobicity recovery" },
+        { label: "Standard", value: "IEC 62217" },
+      ],
       title: "HTV silicone housing",
       body: "High-temperature vulcanised silicone, moulded directly onto the rod. Hydrophobic and UV-stable, and — the property that decides service life in a polluted zone — fully recoverable: the surface regains its water-repellency after contamination rather than degrading toward tracking and erosion.",
     },
     {
+      readout: "GALVANISED FITTINGS",
+      specs: [
+        { label: "Function", value: "Attachment + field control" },
+        { label: "Protection", value: "Hot-dip galvanised" },
+        { label: "Verified to", value: "420 kV" },
+      ],
       title: "Hot-dip galvanized forged fittings",
       body: "Forged steel end-fittings, hot-dip galvanised for decades of atmospheric corrosion resistance. The geometry is rounded — validated by in-house field simulation — to suppress field concentration at the live end and control corona behaviour up to 420 kV.",
     },
     {
+      readout: "TRIPLE JUNCTION",
+      specs: [
+        { label: "Result", value: "No moisture ingress" },
+        { label: "Eliminates", value: "PD pathway" },
+        { label: "Standard", value: "IEC 61109" },
+      ],
       title: "The triple junction point",
       body: "Where rod, housing and fitting meet. Silicone is permanently bonded to both, so air and water cannot reach the junction — eliminating the partial-discharge pathway that ages conventional insulators from the inside out. This is the whole argument for composite over porcelain, in one interface.",
     },
   ],
   fa: [
     {
+      readout: "هستهٔ ECR",
+      specs: [
+        { label: "کارکرد", value: "مسیر بار" },
+        { label: "گرید", value: "ECR / FRP" },
+        { label: "مود خرابی مهارشده", value: "شکست ترد" },
+      ],
       title: "میلهٔ ECR",
       body: "هستهٔ کامپوزیتی تقویت‌شده با الیاف، از نوع مقاوم به خوردگی الکتریکی. مسیر بار مکانیکی مقره؛ هر کیلونیوتن کشش خط از آن می‌گذرد.",
     },
     {
+      readout: "محفظهٔ سیلیکون HTV",
+      specs: [
+        { label: "کارکرد", value: "عایق‌بندی + دفع آب" },
+        { label: "ویژگی", value: "بازیابی آب‌گریزی" },
+        { label: "استاندارد", value: "IEC 62217" },
+      ],
       title: "لاستیک سیلیکون HTV",
       body: "بدنهٔ سیلیکون ولکانیزه در دمای بالا. آب‌گریز، مقاوم به UV، و با بازیابی کامل آب‌گریزی در شرایط آلودگی — سطح پس از آلوده‌شدن خاصیت دفع آب خود را بازمی‌یابد، به‌جای آنکه به‌سمت ترکینگ و فرسایش برود.",
     },
     {
+      readout: "یراق گالوانیزه",
+      specs: [
+        { label: "کارکرد", value: "اتصال + کنترل میدان" },
+        { label: "حفاظت", value: "گالوانیزهٔ گرم" },
+        { label: "صحه‌گذاری تا", value: "420 kV" },
+      ],
       title: "یراق فولادی فورج‌شده با گالوانیزهٔ گرم",
       body: "یراق انتهایی فورج‌شده، محافظت‌شده با گالوانیزهٔ گرم برای دهه‌ها مقاومت در برابر خوردگی جوی.",
     },
     {
+      readout: "نقطهٔ اتصال سه‌گانه",
+      specs: [
+        { label: "نتیجه", value: "بدون نفوذ رطوبت" },
+        { label: "حذف می‌کند", value: "مسیر تخلیهٔ جزئی (PD)" },
+        { label: "استاندارد", value: "IEC 61109" },
+      ],
       title: "نقطهٔ اتصال سه‌گانه",
       body: "محل تلاقی میله، بدنه و یراق. سیلیکون به هر دو به‌طور دائم متصل است، پس هوا و آب به اتصال نمی‌رسند — مسیر تخلیهٔ جزئی که مقره‌های متعارف را از درون پیر می‌کند حذف می‌شود.",
     },

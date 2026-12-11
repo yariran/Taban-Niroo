@@ -29,6 +29,7 @@ import { MAP_MARKER, MAP_MOTION, MAP_VIEWBOX } from "./map-config";
 import styles from "./industrial-world-map.module.css";
 import { useLocale } from "@/components/locale-link";
 import { getDictionarySync } from "@/lib/i18n/dictionary-catalog";
+import { countryName } from "@/lib/i18n/map-labels";
 
 /** The eleven markets, in atlas order, for the marker and label layers. */
 const MARKET_SHAPES = COUNTRY_SHAPES.filter((shape) => shape.interactiveKey);
@@ -61,7 +62,8 @@ export function IndustrialWorldMap({
   idPrefix = "tn-world-map",
   markets = COUNTRY_DATA,
 }: IndustrialWorldMapProps) {
-  const dict = getDictionarySync(useLocale());
+  const locale = useLocale();
+  const dict = getDictionarySync(locale);
   const [activeCountryKey, setActiveCountryKey] =
     useState<InteractiveCountryKey | null>(null);
   /*
@@ -329,6 +331,14 @@ export function IndustrialWorldMap({
                     isEngaged={shape.interactiveKey === engagedCountryKey}
                     activeHeatGradientId={heatGradientId}
                     homeHeatGradientId={homeHeatGradientId}
+                    detailsLabel={
+                      shape.interactiveKey
+                        ? dict.map.showDetailsAria.replace(
+                            "{name}",
+                            countryName(shape.interactiveKey, locale),
+                          )
+                        : ""
+                    }
                     onSelect={selectCountry}
                     onEngage={setEngagedCountryKey}
                   />
@@ -362,7 +372,7 @@ export function IndustrialWorldMap({
                   return (
                     <CountryLabel
                       key={`label-${shape.id}`}
-                      name={key}
+                      name={countryName(key, locale)}
                       placement={
                         standing ?? {
                           x: shape.centroid[0],

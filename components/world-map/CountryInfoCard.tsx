@@ -4,6 +4,7 @@ import type { CountryDetails } from "./country-data";
 import styles from "./industrial-world-map.module.css";
 import { useLocale } from "@/components/locale-link";
 import { getDictionarySync } from "@/lib/i18n/dictionary-catalog";
+import { countryName, countryProducts } from "@/lib/i18n/map-labels";
 
 type CountryInfoCardProps = {
   country: CountryDetails | null;
@@ -11,7 +12,14 @@ type CountryInfoCardProps = {
 };
 
 export function CountryInfoCard({ country, onClose }: CountryInfoCardProps) {
-  const dict = getDictionarySync(useLocale());
+  const locale = useLocale();
+  const dict = getDictionarySync(locale);
+  /*
+   * `country.name` is the English key; this is the label on top of it.
+   * Computed before the null guard below because hooks above it must run
+   * unconditionally, hence the ternary rather than an early return.
+   */
+  const displayName = country ? countryName(country.name, locale) : "";
   const reduceMotion = useReducedMotion();
 
   return (
@@ -43,13 +51,15 @@ export function CountryInfoCard({ country, onClose }: CountryInfoCardProps) {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-orange">
-                  {country.name === "Iran" ? "Headquarters" : "Active market"}
+                  {country.name === "Iran"
+                    ? dict.map.headquarters
+                    : dict.map.activeMarket}
                 </p>
                 <h3
                   id={`country-card-${country.name}`}
                   className="mt-1.5 text-xl font-semibold uppercase tracking-tight text-slate-50"
                 >
-                  {country.name}
+                  {displayName}
                 </h3>
               </div>
               <button
@@ -57,7 +67,7 @@ export function CountryInfoCard({ country, onClose }: CountryInfoCardProps) {
                 onClick={onClose}
                 aria-label={dict.map.closeAria.replace(
                   "{name}",
-                  country.name,
+                  displayName,
                 )}
                 className={`${styles.closeGlyph} -me-1 -mt-1 grid h-7 w-7 flex-none place-items-center rounded-sm text-base leading-none`}
               >
@@ -89,7 +99,7 @@ export function CountryInfoCard({ country, onClose }: CountryInfoCardProps) {
                 {dict.map.products}
               </p>
               <ul className="mt-2.5 space-y-1.5">
-                {country.products.map((product) => (
+                {countryProducts(country.name, locale).map((product) => (
                   <li
                     key={product}
                     className={`${styles.productItem} flex gap-2.5 text-[13px] leading-snug text-slate-200`}
