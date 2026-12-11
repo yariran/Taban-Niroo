@@ -9,6 +9,7 @@ import {
   swapLocalePath,
   type Locale,
 } from "@/lib/i18n";
+import { getDictionarySync } from "@/lib/i18n/dictionary-catalog";
 import { cn } from "@/lib/utils";
 
 /**
@@ -102,9 +103,10 @@ export function LanguageSwitcher({
   })();
 
   const target: Locale = activeLocale === "en" ? "fa" : "en";
+  const dict = getDictionarySync(activeLocale);
   const label = target === "fa" ? "فارسی" : "English";
   const aria =
-    target === "fa" ? "Switch to Persian" : "Switch to English";
+    target === "fa" ? dict.ui.switchToPersian : dict.ui.switchToEnglish;
   const enabled = isLocalePubliclyEnabled(target);
 
   if (!enabled) {

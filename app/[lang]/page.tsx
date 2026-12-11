@@ -10,7 +10,7 @@ import { FeaturedProductsSection } from "@/components/sections/featured-products
 import { HomeDeferred } from "@/components/home-deferred";
 import { SiteFooter } from "@/components/site-footer";
 import { getSiteContent } from "@/lib/cms-content";
-import { HOME_CHAPTERS } from "@/lib/home-chapters";
+import { homeChapters } from "@/lib/home-chapters";
 import { localeFromParams } from "@/lib/i18n";
 import { pageSocialFor } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -43,8 +43,8 @@ export async function generateMetadata({
  * grammar now repeats on purpose: a language is three words used many
  * times, not nine words used once each.
  *
- * Chapter ids come from `HOME_CHAPTERS`, whose array order is the page
- * order and the rail numbering, so those three can no longer disagree.
+ * Chapter ids come from `homeChapters(locale)`, whose array order is the
+ * page order and the rail numbering, so those three can no longer disagree.
  */
 export default async function Home({
   params,
@@ -53,7 +53,7 @@ export default async function Home({
 }) {
   const lang = await localeFromParams(params);
   const content = await getSiteContent(lang);
-  const railChapters = HOME_CHAPTERS.map((c) => ({
+  const railChapters = homeChapters(lang).map((c) => ({
     id: c.id,
     title: c.label,
     act: c.act,

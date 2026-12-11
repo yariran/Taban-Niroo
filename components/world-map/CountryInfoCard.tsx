@@ -43,7 +43,9 @@ export function CountryInfoCard({ country, onClose }: CountryInfoCardProps) {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-orange">
-                  {country.name === "Iran" ? "Headquarters" : "Active market"}
+                  {country.name === "Iran"
+                    ? dict.map.headquarters
+                    : dict.map.activeMarket}
                 </p>
                 <h3
                   id={`country-card-${country.name}`}

@@ -1,6 +1,8 @@
 import { memo, type CSSProperties, type KeyboardEvent } from "react";
 import { m, useReducedMotion } from "motion/react";
 
+import { useLocale } from "@/components/locale-link";
+import { getDictionarySync } from "@/lib/i18n/dictionary-catalog";
 import type { InteractiveCountryKey } from "./country-data";
 import type { CountryShape as CountryShapeModel } from "./map-geometry";
 import { MAP_MARKER, MAP_MOTION } from "./map-config";
@@ -34,6 +36,7 @@ function CountryShapeComponent({
   onEngage,
 }: CountryShapeProps) {
   const reduceMotion = useReducedMotion();
+  const dict = getDictionarySync(useLocale());
 
   // ~170 of the ~180 atlas countries are backdrop. They were previously
   // wrapped in a motion group animating `scale: 1`, which is a live
@@ -43,6 +46,10 @@ function CountryShapeComponent({
   }
 
   const countryKey = shape.interactiveKey;
+  const showDetailsAria = dict.map.showDetailsAria.replace(
+    "{name}",
+    countryKey,
+  );
   const [cx, cy] = shape.centroid;
 
   const selectCountry = () => onSelect(countryKey);
@@ -192,7 +199,7 @@ function CountryShapeComponent({
         onBlur={() => onEngage(null)}
         role="button"
         tabIndex={0}
-        aria-label={`Show ${countryKey} project details`}
+        aria-label={showDetailsAria}
         aria-pressed={isActive}
       />
     </g>

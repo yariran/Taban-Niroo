@@ -4,6 +4,8 @@ import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { useLocale } from "@/components/locale-link";
+import { getDictionarySync } from "@/lib/i18n/dictionary-catalog";
 import type { VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
@@ -30,6 +32,7 @@ export function ThemeToggle({
 }: ThemeToggleProps) {
   const isClient = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot);
   const { resolvedTheme, setTheme } = useTheme();
+  const dict = getDictionarySync(useLocale());
 
   if (!isClient) {
     return (
@@ -41,7 +44,7 @@ export function ThemeToggle({
   }
 
   const isDark = resolvedTheme === "dark";
-  const label = isDark ? "Switch to light theme" : "Switch to dark theme";
+  const label = isDark ? dict.ui.themeToLight : dict.ui.themeToDark;
 
   return (
     <Button
