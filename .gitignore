@@ -52,3 +52,10 @@ next-env.d.ts
 
 # local Claude Code scratch
 /.claude/pr-body.md
+
+# Licensed font binary — NOT committed. This repository is public, and
+# Yekan Bakh is a commercial Fontiran face whose licence does not grant
+# redistribution. The file is installed locally and in CI before building;
+# see fonts/yekan-bakh/LICENCE.md on feat/fa-yekan-bakh. The rule lives
+# here too so the binary cannot reach the public repo from this branch.
+/fonts/yekan-bakh/*.woff2
