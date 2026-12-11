@@ -1,18 +1,20 @@
 # Self-hosted typefaces
 
-Every face this site uses is committed here. **Nothing is fetched from Google
-at build time or at runtime.**
+Every face this site uses is committed here, **with one exception**: Yekan
+Bakh is a commercial Fontiran face and this repository is public, so its
+binary is gitignored and has to be installed before the build — see
+`yekan-bakh/LICENCE.md`. **Nothing is fetched from Google at build time or at
+runtime.**
 
 | Family | Role | Files | Licence |
 |--------|------|-------|---------|
 | **Inter** | Body / narrator (`--font-inter`, the default `font-sans`) | `inter/inter-latin-wght.woff2` (variable, `wght` 100–900, Latin) | SIL OFL 1.1 — `inter/OFL.txt` |
 | **Oswald** | Display / catalogue (`--font-hero`, `--font-headline`, `--font-hero-slogan`) | `oswald/oswald-latin-wght.woff2` (variable, `wght` 200–700, Latin) | SIL OFL 1.1 — `oswald/OFL.txt` |
-| **Estedad** | Display / catalogue (Oswald’s seat under `lang=fa`) | `estedad/Estedad-{Light,Regular,Medium,Bold,Black}.woff2` | SIL OFL 1.1 — `estedad/OFL.txt` |
-| **Vazirmatn** | Body / narrator (Inter’s seat under `lang=fa`) | `vazirmatn/vazirmatn-*-wght.woff2` (variable, Arabic + Latin) | SIL OFL 1.1 — `vazirmatn/OFL.txt` |
+| **Yekan Bakh** | Everything under `lang=fa` — display *and* body, replacing the former Estedad + Vazirmatn pair | `yekan-bakh/yekan-bakh-wght.woff2` (variable, `wght` 1–1000, Arabic + Latin) — **gitignored, install it before building** | **Proprietary — Fontiran. Not OFL, not redistributable.** See `yekan-bakh/LICENCE.md` |
 | **Geist Mono** | Label face, `/style-preview` sandbox only | `geist-mono/geist-mono-latin-wght.woff2` (variable, `wght` 100–900, Latin) | SIL OFL 1.1 — `geist-mono/OFL.txt` |
 
 Loaded via `next/font/local`: `lib/fonts-latin.ts` (Inter, Oswald),
-`lib/fonts-fa.ts` (the Persian pair), and `app/style-preview/layout.tsx`
+`lib/fonts-fa.ts` (Yekan Bakh), and `app/style-preview/layout.tsx`
 (Geist Mono, scoped to that route).
 
 ## Why none of these come from `next/font/google`
@@ -37,5 +39,16 @@ the whole build network-dependent.
 - `latin` subset only, matching what the Google loaders were configured for.
   Characters outside it fall back per glyph, as they always did. Add a
   `-latin-ext-` file beside the existing one if that has to change.
-- Commit the `OFL.txt` next to the font. All five are SIL OFL 1.1, which
-  requires the licence to travel with the file.
+- Commit the licence next to the font. Inter, Oswald and Geist Mono are SIL
+  OFL 1.1, which requires the licence to travel with the file. Yekan Bakh is
+  not OFL: it is a commercial Fontiran face, and `yekan-bakh/LICENCE.md`
+  records what its licence demands — including that **a site serving the font
+  needs a web licence registered at fontiran.com**, which is still open.
+
+## A note on the Persian face
+
+Yekan Bakh is the plain cut, not `FaNum`. U+0030–0039 draw as Latin digits and
+U+06F0–06F9 as Persian ones. The site's digit convention — Latin digits for
+technical values, Persian for prose — rests on that, so a swap to the FaNum cut
+would silently render every `6–1000 kV` and `IEC 61109` in Persian numerals,
+and no test would catch it, because the source text would be unchanged.

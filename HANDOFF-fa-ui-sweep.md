@@ -215,3 +215,61 @@ the offending key when it fails. The prose half is an editorial judgement no
 test can make, so the rule is also shown to whoever is typing: in the content
 editor's toolbar while the Persian tab is active, and in the product editor's
 field note.
+
+## Persian typeface: Yekan Bakh
+
+The Estedad + Vazirmatn pair is gone. Yekan Bakh (Fontiran) now carries both
+roles under `lang=fa` — display and body — from one variable file,
+`fonts/yekan-bakh/yekan-bakh-wght.woff2`, `wght 1–1000`, converted from the
+client's `YekanBakh-VF.ttf` v2.000. 49 KB against the 524 KB the eight static
+files cost.
+
+- **It is the plain cut, not `FaNum`.** Verified by rendering: U+0030–0039 draw
+  as `0123456789` and U+06F0–06F9 as `۰۱۲۳۴۵۶۷۸۹`. The digit convention above
+  depends on this. The FaNum cut would render every `6–1000 kV` and
+  `IEC 61109` in Persian numerals with the source text unchanged, so no test
+  would catch the swap — `lib/fonts-fa.ts` carries that warning.
+- **`size-adjust: 117%`.** Yekan Bakh's x-height is 450 per 1000 em against
+  Vazirmatn's 528 and Inter's 546, so dropped in at the same px it reads ~15%
+  smaller than the text it replaces. The descriptor corrects it at the face,
+  so the shared HIG sizes, the hero clamps in `type-scale.ts` and the
+  per-call-site arbitrary values all follow without a Persian number each.
+
+**Licence — open.** Yekan Bakh is commercial, not OFL. Its own licence names
+this case directly: a site that copies the font into the project and serves it
+from a server needs a matching licence registered at fontiran.com, and says
+sites serving it unregistered are treated as infringing distributors.
+`fonts/yekan-bakh/LICENCE.md` records this. **Confirm a web licence is
+registered to Taban Niroo before this ships** — that is the client's to do.
+
+### Three bugs the swap turned up
+
+Only the second is from the font work.
+
+1. **Pre-existing, fixed.** `/fa/products` overflowed horizontally at 375px —
+   524px of document in a 375px viewport. `.tech-ref` is `white-space: nowrap`
+   under `lang=fa` so codes stay intact, but the product card title put a
+   49-character product name in it. `/en` never hit this because the rule is
+   scoped to `lang="fa"`. The card title now carries the existing
+   `.tech-ref--wrap` escape hatch. This had never been caught because
+   `e2e/i18n.spec.ts` skips the Persian cases while `FA_LOCALE_ENABLED` is
+   false, and nothing had run it with the flag on.
+2. **Mine, from the family-label work, fixed.** The catalogue family heading
+   wrapped `familyLabel(...)` in `TechRef`, which pins Inter and `dir="ltr"` —
+   right for a DPL code, wrong for «مقرهٔ کامپوزیتی سیلیکونی».
+3. **Missed localization, fixed.** The active-family label still rendered the
+   raw English `ProductFamilyId` on `/fa`.
+
+Also added `min-w-0` to the catalogue's sticky aside: a grid item defaults to
+`min-width: auto` and would not shrink below the mobile chip row's min-content,
+the same trap the right-hand column already guards with `minmax(0,1fr)`.
+
+### Verified
+
+`tsc`, `lint`, 64 unit tests and a clean `next build` pass. The full Playwright
+suite was run against a production server with `FA_LOCALE_ENABLED` temporarily
+true: **49 passed, 0 failed** once `smoke.spec.ts` "admin can sign in" is
+excluded, which needs `CMS_ADMIN_PASSWORD` and no `.env.local` exists in this
+checkout. That includes the overflow matrix at 375/768/1024/1440 in both
+locales and axe a11y on every page in both themes. With the admin test in, it
+fails and two unrelated tests flake behind it; both pass in isolation.

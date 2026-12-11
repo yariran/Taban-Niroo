@@ -237,7 +237,14 @@ function ProductCard({
           }
           className="text-start text-base font-semibold leading-snug tracking-tight text-foreground transition-colors hover:text-foreground/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground md:text-lg"
         >
-          <TechRef className="font-semibold font-sans">
+          {/*
+            `tech-ref--wrap`: TechRef is nowrap under `lang=fa` so codes like
+            `IEC 61109` stay intact, but this slot holds a full product name —
+            "63–400 kV Hybrid (Silicone Ceramic) Post Insulator" is 49
+            characters and cannot fit 375px on one line. Without the wrap
+            modifier the card drags the whole document to 524px wide.
+          */}
+          <TechRef className="tech-ref--wrap font-semibold font-sans">
             {item.name.trim() || item.catalogueRef || item.id}
           </TechRef>
         </button>
@@ -368,8 +375,17 @@ export function ProductCatalogSection({
     >
       <div className="px-6 py-20 md:px-12 md:py-24 lg:px-20 lg:py-28">
         <div className="grid gap-10 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14 xl:grid-cols-[280px_minmax(0,1fr)]">
-          {/* Sticky family navigator */}
-          <aside className="lg:sticky lg:top-28 lg:self-start">
+          {/*
+            Sticky family navigator.
+
+            `min-w-0`: a grid item defaults to `min-width: auto`, so it refuses
+            to shrink below its content's min-content width. The mobile chip
+            row inside is `overflow-x-auto` and meant to scroll on its own, but
+            without this the aside widens to fit it and takes the whole page
+            with it — 524px of document in a 375px viewport. The right-hand
+            column already guards the same trap with `minmax(0,1fr)`.
+          */}
+          <aside className="min-w-0 lg:sticky lg:top-28 lg:self-start">
             <p className="text-xs uppercase tracking-widest text-muted-foreground">
               {ui.rangeEyebrow}
             </p>
@@ -461,7 +477,7 @@ export function ProductCatalogSection({
           <div>
             {activeFamily !== "All" && (
               <p className="text-xs uppercase tracking-widest text-muted-foreground">
-                <TechRef>{activeFamily}</TechRef>
+                {familyLabel(activeFamily, locale)}
               </p>
             )}
             <h3 className="font-hero-slogan mt-3 text-3xl font-bold uppercase tracking-tight text-foreground md:text-4xl">
@@ -606,10 +622,13 @@ export function ProductCatalogSection({
                                 <span className="font-mono text-xs text-muted-foreground">
                                   {FAMILY_INDEX[family]}
                                 </span>
+                                {/*
+                                  Not a TechRef: that wrapper pins Inter and
+                                  `dir="ltr"`, which is right for a DPL code
+                                  and wrong for «مقرهٔ کامپوزیتی سیلیکونی».
+                                */}
                                 <h4 className="font-hero-slogan text-xl font-bold uppercase tracking-tight text-foreground md:text-2xl">
-                                  <TechRef className="font-bold font-sans uppercase">
-                                    {familyLabel(family, locale)}
-                                  </TechRef>
+                                  {familyLabel(family, locale)}
                                 </h4>
                               </div>
                               <span className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
