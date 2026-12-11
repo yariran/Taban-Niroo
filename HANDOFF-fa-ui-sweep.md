@@ -110,9 +110,19 @@ odds with the page copy underneath it.
 
    Two tests cover it: `localesForPath` in `lib/i18n.test.ts` and the missing
    `fa-IR` key in `lib/seo.test.ts`.
-4. **CEO message.** `home.ceo.body` is stand-in prose, not Mr Zamani's words.
-   The dateline `October 2024` is also still Gregorian/English.
-5. **Founding year.** Three values disagree: `about` page `CountUp to={1997}`,
+4. **CEO message — the Persian text has been REMOVED, deliberately.**
+   `home.ceo.body` held stand-in prose written here, rendered as a
+   first-person letter under «پیام مدیرعامل» and signed «اسدالله زمانی».
+   Those were not his words, and going live would have put invented
+   statements in a named person's mouth on his own company's site. The key
+   is gone, so `/fa` now falls back to the real English message baked into
+   `ceo-section.tsx` — his actual words, in the wrong language, which is the
+   better of the two failures.
+
+   **To finish:** paste the real Persian text (or an approved translation of
+   the October 2024 English letter) into `home.ceo.body` via the content
+   editor. The dateline `October 2024` is also still English.
+5. **Founding year — live with the contradiction showing.** Three values disagree: `about` page `CountUp to={1997}`,
    footer blurb `1997`, FA CMS `۱۳۷۷ (۱۹۹۸)`. I left the Gregorian year in the
    FA footer rather than pick a Shamsi year. Needs the client.
 6. ~~**`LAST_UPDATED`**~~ **Done** — moved to `lib/legal-dates.ts`, one
