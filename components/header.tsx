@@ -255,7 +255,7 @@ export function Header({
             )}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-primary-nav"
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-label={isMenuOpen ? dict.ui.closeMenu : dict.ui.openMenu}
           >
             {isMenuOpen ? (
               <X size={18} aria-hidden />

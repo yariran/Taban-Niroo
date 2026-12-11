@@ -1107,6 +1107,22 @@
     font-feature-settings: "liga" 1, "calt" 1;
   }
 
+  /**
+   * Yekan on FA must live in `@layer base` next to the Inter rule above.
+   * `.font-fa` in `@layer utilities` loses for `!important`: important
+   * declarations reverse layer order, so base beats utilities and body
+   * stayed on Inter even with `class="font-fa"` (live /fa regression).
+   */
+  html[lang="fa"],
+  html[lang="fa"] body,
+  html[lang="fa"] button,
+  html[lang="fa"] input,
+  html[lang="fa"] textarea,
+  html[lang="fa"] select {
+    font-family: var(--font-yekan-bakh), var(--font-inter), ui-sans-serif,
+      system-ui, sans-serif !important;
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
     background-image: radial-gradient(

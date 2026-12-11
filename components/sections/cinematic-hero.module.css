@@ -271,6 +271,13 @@
   color: #fff;
 }
 
+:global(html[lang="fa"]) .headline {
+  font-family: var(--font-yekan-bakh), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
 .headline .line {
   display: block;
 }
@@ -308,6 +315,12 @@
   color: rgb(255 255 255 / 0.88);
 }
 
+:global(html[lang="fa"]) .support {
+  font-family: var(--font-yekan-bakh), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
 /**
  * The brand lockup is the one place tracking opens up, and only to 0.05em —
  * enough to read as a mark rather than a word, short of the 0.2em that
@@ -322,6 +335,13 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #fff;
+}
+
+:global(html[lang="fa"]) .brandmark {
+  font-family: var(--font-yekan-bakh), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .ctaRow {
@@ -343,6 +363,12 @@
   border-bottom: 1px solid rgb(255 255 255 / 0.32);
   padding-bottom: 0.3rem;
   transition: border-color 260ms var(--ease-standard, ease-out);
+}
+
+:global(html[lang="fa"]) .cta {
+  font-family: var(--font-yekan-bakh), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+  letter-spacing: 0;
 }
 
 .cta:hover {
@@ -435,6 +461,13 @@
   letter-spacing: -0.004em;
   text-transform: uppercase;
   color: rgb(255 255 255 / 0.78);
+}
+
+:global(html[lang="fa"]) .staticLine {
+  font-family: var(--font-yekan-bakh), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .staticBrand {

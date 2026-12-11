@@ -98,6 +98,7 @@ export type Dictionary = {
     footerNavAria: string;
     siteMenuAria: string;
     closeMenu: string;
+    openMenu: string;
     chapterNavAria: string;
     jumpTo: string;
     companyChaptersAria: string;
@@ -105,6 +106,10 @@ export type Dictionary = {
     interludeAria: string;
     honeypot: string;
     back: string;
+    themeToLight: string;
+    themeToDark: string;
+    switchToPersian: string;
+    switchToEnglish: string;
   };
   /** Product surfaces: mega-menu, catalogue, detail page, modal. */
   productsUi: {
@@ -217,6 +222,10 @@ export type Dictionary = {
     since: string;
     products: string;
     closeAria: string;
+    /** `{name}` = country key / label */
+    showDetailsAria: string;
+    headquarters: string;
+    activeMarket: string;
   };
   /** Home/section labels and image alternatives. */
   sections: {
@@ -398,6 +407,7 @@ export const en: Dictionary = {
     footerNavAria: "Footer navigation",
     siteMenuAria: "Site menu",
     closeMenu: "Close menu",
+    openMenu: "Open menu",
     chapterNavAria: "Chapter navigation",
     jumpTo: "Jump to {title}",
     companyChaptersAria: "Company chapters",
@@ -405,6 +415,10 @@ export const en: Dictionary = {
     interludeAria: "Interlude",
     honeypot: "Leave this field empty",
     back: "Back",
+    themeToLight: "Switch to light theme",
+    themeToDark: "Switch to dark theme",
+    switchToPersian: "Switch to Persian",
+    switchToEnglish: "Switch to English",
   },
   productsUi: {
     rangeAria: "Product range",
@@ -528,6 +542,9 @@ export const en: Dictionary = {
     since: "Since",
     products: "Products",
     closeAria: "Close {name} details",
+    showDetailsAria: "Show {name} project details",
+    headquarters: "Headquarters",
+    activeMarket: "Active market",
   },
   sections: {
     builtFor: "Built for ",

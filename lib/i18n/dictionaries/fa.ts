@@ -143,6 +143,7 @@ export const fa: Dictionary = {
     footerNavAria: "ناوبری پاصفحه",
     siteMenuAria: "منوی سایت",
     closeMenu: "بستن منو",
+    openMenu: "باز کردن منو",
     chapterNavAria: "ناوبری فصل‌ها",
     jumpTo: "پرش به {title}",
     companyChaptersAria: "فصل‌های معرفی شرکت",
@@ -150,6 +151,10 @@ export const fa: Dictionary = {
     interludeAria: "میان‌پرده",
     honeypot: "این فیلد را خالی بگذارید",
     back: "بازگشت",
+    themeToLight: "تغییر به تم روشن",
+    themeToDark: "تغییر به تم تیره",
+    switchToPersian: "تغییر به فارسی",
+    switchToEnglish: "تغییر به انگلیسی",
   },
   productsUi: {
     rangeAria: "سبد محصول",
@@ -273,6 +278,9 @@ export const fa: Dictionary = {
     since: "از سال",
     products: "محصولات",
     closeAria: "بستن جزئیات {name}",
+    showDetailsAria: "نمایش جزئیات پروژهٔ {name}",
+    headquarters: "دفتر مرکزی",
+    activeMarket: "بازار فعال",
   },
   sections: {
     builtFor: "ساخته‌شده برای ",

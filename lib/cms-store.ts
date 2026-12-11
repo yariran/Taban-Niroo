@@ -17,20 +17,41 @@ function localPathFor(pathname: string): string {
   );
 }
 
+async function readLocalCmsJson<T>(pathname: string): Promise<T | null> {
+  try {
+    const raw = await fs.readFile(localPathFor(pathname), "utf8");
+    return JSON.parse(raw) as T;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Read CMS JSON: Blob when configured, otherwise (or on Blob miss) the
+ * committed `data/` seed. Skipping disk when Blob is empty was the live
+ * `/fa` English leak — `getSiteContent` merged empty FA onto empty EN and
+ * every `cmsText(..., "English default")` fired.
+ */
 export async function readCmsJson<T>(pathname: string, fallback: T): Promise<T> {
   try {
     if (blobConfigured()) {
       const token = process.env.BLOB_READ_WRITE_TOKEN;
       const { blobs } = await list({ prefix: pathname, limit: 5, token });
       const hit = blobs.find((b) => b.pathname === pathname);
-      if (!hit) return fallback;
-      const res = await fetch(hit.url, { cache: "no-store" });
-      if (!res.ok) return fallback;
-      return (await res.json()) as T;
+      if (hit) {
+        // Public marketing pages revalidate; avoid no-store on every SSR.
+        const res = await fetch(hit.url, { next: { revalidate: 60 } });
+        if (res.ok) {
+          return (await res.json()) as T;
+        }
+      }
+      const seeded = await readLocalCmsJson<T>(pathname);
+      if (seeded != null) return seeded;
+      return fallback;
     }
 
-    const raw = await fs.readFile(localPathFor(pathname), "utf8");
-    return JSON.parse(raw) as T;
+    const seeded = await readLocalCmsJson<T>(pathname);
+    return seeded ?? fallback;
   } catch {
     return fallback;
   }
