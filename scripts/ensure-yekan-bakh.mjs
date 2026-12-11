@@ -6,11 +6,12 @@
  *
  * Sources (first match wins):
  * 1. File already on disk (local installs)
- * 2. Split base64 env YEKAN_BAKH_WOFF2_A + YEKAN_BAKH_WOFF2_B (GitHub Actions;
- *    a single base64 blob exceeds GH's 64 KB secret limit)
- * 3. Private Vercel Blob pathname `yekan-bakh-wght.woff2` when
- *    BLOB_READ_WRITE_TOKEN is set (Vercel env total is also 64 KB, so A+B
- *    cannot both fit there)
+ * 2. Single base64 env YEKAN_BAKH_WOFF2 (Vercel — keep the woff2 ≤ ~48 KB so
+ *    base64 fits the 64 KB total env budget when shared across environments)
+ * 3. Split base64 env YEKAN_BAKH_WOFF2_A + YEKAN_BAKH_WOFF2_B (GitHub Actions;
+ *    a single base64 blob can exceed GH's 64 KB per-secret limit)
+ * 4. Private Vercel Blob pathname `yekan-bakh-wght.woff2` when
+ *    BLOB_READ_WRITE_TOKEN is set (fallback if the store is active)
  *
  * Locally: leave the env unset and keep the file on disk (see
  * fonts/yekan-bakh/LICENCE.md). This script is a no-op when the file exists.
@@ -37,19 +38,29 @@ function writeFont(bytes, source) {
   );
 }
 
+function decodeBase64Font(b64, source) {
+  let bytes;
+  try {
+    bytes = Buffer.from(b64, "base64");
+  } catch {
+    console.error(`ensure-yekan-bakh: invalid base64 in ${source}`);
+    process.exit(1);
+  }
+  writeFont(bytes, source);
+  return true;
+}
+
+async function fromSingleEnv() {
+  const whole = process.env.YEKAN_BAKH_WOFF2 ?? "";
+  if (!whole) return false;
+  return decodeBase64Font(whole, "YEKAN_BAKH_WOFF2");
+}
+
 async function fromSplitEnv() {
   const partA = process.env.YEKAN_BAKH_WOFF2_A ?? "";
   const partB = process.env.YEKAN_BAKH_WOFF2_B ?? "";
   if (!partA || !partB) return false;
-  let bytes;
-  try {
-    bytes = Buffer.from(`${partA}${partB}`, "base64");
-  } catch {
-    console.error("ensure-yekan-bakh: invalid base64 in YEKAN_BAKH_WOFF2_A/B");
-    process.exit(1);
-  }
-  writeFont(bytes, "YEKAN_BAKH_WOFF2_A/B");
-  return true;
+  return decodeBase64Font(`${partA}${partB}`, "YEKAN_BAKH_WOFF2_A/B");
 }
 
 async function fromVercelBlob() {
@@ -68,6 +79,10 @@ async function fromVercelBlob() {
 }
 
 if (existsSync(fontPath)) {
+  process.exit(0);
+}
+
+if (await fromSingleEnv()) {
   process.exit(0);
 }
 
