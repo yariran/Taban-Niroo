@@ -21,18 +21,34 @@ import { cn } from "@/lib/utils";
  * `VisionValuesSection` uses for vision vs mission.
  */
 
-const CLOSING =
-  "This approach has driven two of our most significant engineering efforts: rigorous, standards-based shed profile design for our composite insulator range, and the development of our hybrid insulator technology — a product line we've been refining since 2009.";
+const CLOSING = {
+  en: "This approach has driven two of our most significant engineering efforts: rigorous, standards-based shed profile design for our composite insulator range, and the development of our hybrid insulator technology — a product line we've been refining since 2009.",
+  fa: "همین رویکرد دو تلاش مهندسی مهم ما را پیش برده است: طراحی دقیق و استانداردمحور پروفیل چتری برای خانوادهٔ مقره‌های کامپوزیتی، و توسعهٔ فناوری مقرهٔ هیبریدی — خط محصولی که از سال ۲۰۰۹ پیوسته پالایش شده است.",
+} as const;
 
 export function RnDOverviewSection({ cms }: { cms?: ContentBlock } = {}) {
   const locale = useLocale();
-  const eyebrow = cmsText(cms, "eyebrow", "R&D overview");
-  const title = cmsText(cms, "title", "Engineering that starts");
-  const titleLine2 = cmsText(cms, "titleLine2", "before the product does");
+  const eyebrow = cmsText(
+    cms,
+    "eyebrow",
+    locale === "fa" ? "نگاه کلی به تحقیق و توسعه" : "R&D overview",
+  );
+  const title = cmsText(
+    cms,
+    "title",
+    locale === "fa" ? "مهندسی‌ای که پیش از" : "Engineering that starts",
+  );
+  const titleLine2 = cmsText(
+    cms,
+    "titleLine2",
+    locale === "fa" ? "ساخت محصول آغاز می‌شود" : "before the product does",
+  );
   const lead = cmsText(
     cms,
     "body",
-    "Every Taban Niroo product begins as a calculation, not a guess. Our R&D team works from IEC standards, electrical field simulations, and years of accumulated field data to engineer insulators that perform reliably in the specific conditions they'll actually face — not just in laboratory ideal conditions.",
+    locale === "fa"
+      ? "هر محصول تابان نیرو از محاسبه شروع می‌شود، نه از حدس. تیم تحقیق و توسعه از استانداردهای IEC، شبیه‌سازی میدان الکتریکی و سال‌ها دادهٔ میدانی استفاده می‌کند تا مقره‌هایی بسازد که در شرایط واقعی سرویس — نه فقط در شرایط ایده‌آل آزمایشگاه — قابل‌اعتماد باشند."
+      : "Every Taban Niroo product begins as a calculation, not a guess. Our R&D team works from IEC standards, electrical field simulations, and years of accumulated field data to engineer insulators that perform reliably in the specific conditions they'll actually face — not just in laboratory ideal conditions.",
   );
 
   return (
@@ -73,7 +89,7 @@ export function RnDOverviewSection({ cms }: { cms?: ContentBlock } = {}) {
             </RevealBlock>
             <RevealBlock delayMs={220}>
               <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
-                {CLOSING}
+                {CLOSING[locale === "fa" ? "fa" : "en"]}
               </p>
             </RevealBlock>
           </div>

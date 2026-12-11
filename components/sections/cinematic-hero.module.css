@@ -274,6 +274,8 @@
 :global(html[lang="fa"]) .headline {
   font-family: var(--font-yekan-bakh), var(--font-inter), ui-sans-serif,
     system-ui, sans-serif;
+  font-size: clamp(1.55rem, 4.6vw, 3.25rem);
+  line-height: 1.2;
   text-transform: none;
   letter-spacing: 0;
 }
@@ -318,6 +320,8 @@
 :global(html[lang="fa"]) .support {
   font-family: var(--font-yekan-bakh), var(--font-inter), ui-sans-serif,
     system-ui, sans-serif;
+  font-size: clamp(0.9rem, 1vw, 1rem);
+  line-height: 1.7;
   letter-spacing: 0;
 }
 
@@ -340,6 +344,7 @@
 :global(html[lang="fa"]) .brandmark {
   font-family: var(--font-yekan-bakh), var(--font-inter), ui-sans-serif,
     system-ui, sans-serif;
+  font-size: clamp(1.5rem, 3.6vw, 2.75rem);
   text-transform: none;
   letter-spacing: 0;
 }
@@ -450,6 +455,10 @@
 
 .staticCopy .headline {
   font-size: clamp(2.125rem, 5.2vw, 3.75rem);
+}
+
+:global(html[lang="fa"]) .staticCopy .headline {
+  font-size: clamp(1.45rem, 4.2vw, 2.75rem);
 }
 
 .staticLine {

@@ -260,6 +260,9 @@ export type Dictionary = {
     philosophySummary: string;
     blogEmptyEyebrow: string;
     blogEmptyBody: string;
+    blogArticlesEyebrow: string;
+    blogReadArticle: string;
+    blogArticleFallback: string;
     footerBlurb: string;
   };
 };
@@ -581,6 +584,9 @@ export const en: Dictionary = {
       "Taban Niroo — composite insulators, hybrid insulators and transformer bushings for high-voltage power transmission",
     philosophySummary:
       "High-voltage composite accessories. Long rod, post, hybrid insulators. Transformer bushings. IEC-tested. 6-1000 kV.",
+    blogArticlesEyebrow: "Articles & field notes",
+    blogReadArticle: "Read article →",
+    blogArticleFallback: "Article",
     blogEmptyEyebrow: "R&D notes",
     blogEmptyBody:
       "Technical articles on composite insulation, IEC testing, and field performance will appear here. Meanwhile, explore the product catalogue or send a project enquiry.",

@@ -23,13 +23,16 @@ describe("pageSocial hreflang", () => {
     expect(meta.openGraph?.locale).toBe("fa_IR");
   });
 
-  it("omits fa-IR for the blog, which has no Persian edition", () => {
+  it("includes fa-IR for the blog when the Persian edition is enabled", () => {
     const alt = hreflangAlternates("/blog");
     expect(alt).toEqual({
       en: "/en/blog",
+      "fa-IR": "/fa/blog",
       "x-default": "/en/blog",
     });
-    expect(hreflangAlternates("/blog/some-post")["fa-IR"]).toBeUndefined();
+    expect(hreflangAlternates("/blog/some-post")["fa-IR"]).toBe(
+      "/fa/blog/some-post",
+    );
   });
 
   it("uses independent FA copy via pageSocialFor", () => {

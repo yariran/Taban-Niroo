@@ -24,13 +24,27 @@ export function RnDCinemaOpening({ cms }: { cms?: ContentBlock } = {}) {
   const locale = useLocale();
   const reduceMotion = usePrefersReducedMotion();
 
-  const eyebrow = cmsText(cms, "eyebrow", "Blog – R&D");
-  const title1 = cmsText(cms, "title", "Research, testing,");
-  const title2 = cmsText(cms, "titleLine2", "and field experience.");
+  const eyebrow = cmsText(
+    cms,
+    "eyebrow",
+    locale === "fa" ? "بلاگ – تحقیق و توسعه" : "Blog – R&D",
+  );
+  const title1 = cmsText(
+    cms,
+    "title",
+    locale === "fa" ? "پژوهش، آزمون،" : "Research, testing,",
+  );
+  const title2 = cmsText(
+    cms,
+    "titleLine2",
+    locale === "fa" ? "و تجربهٔ میدانی." : "and field experience.",
+  );
   const body = cmsText(
     cms,
     "body",
-    "Taban Niroo’s Research & Development team focuses on the design and development of products that deliver additional value under demanding electrical and environmental conditions. Our work is guided by IEC standards and continuous feedback from the field.",
+    locale === "fa"
+      ? "تیم تحقیق و توسعهٔ تابان نیرو روی طراحی و توسعهٔ محصولاتی تمرکز دارد که در شرایط الکتریکی و محیطی سخت، ارزش افزوده‌ای واقعی ایجاد کنند. کار ما بر پایهٔ استانداردهای IEC و بازخورد پیوسته از میدان است."
+      : "Taban Niroo’s Research & Development team focuses on the design and development of products that deliver additional value under demanding electrical and environmental conditions. Our work is guided by IEC standards and continuous feedback from the field.",
   );
 
   if (reduceMotion) {

@@ -49,10 +49,10 @@ describe("i18n helpers", () => {
     expect(localesForPath("/products")).toEqual(["en", "fa"]);
     expect(localesForPath("/")).toEqual(["en", "fa"]);
     // Posts are per-locale documents, and there are no Persian ones yet.
-    expect(localesForPath("/blog")).toEqual(["en"]);
-    expect(localesForPath("/blog/a-post")).toEqual(["en"]);
+    expect(localesForPath("/blog")).toEqual(["en", "fa"]);
+    expect(localesForPath("/blog/a-post")).toEqual(["en", "fa"]);
     expect(isBlogEnabledForLocale("en")).toBe(true);
-    expect(isBlogEnabledForLocale("fa")).toBe(false);
+    expect(isBlogEnabledForLocale("fa")).toBe(true);
   });
 
   it("stripLocalePrefix peels the first segment", () => {

@@ -10,13 +10,11 @@ export const LOCALE_COOKIE = "tn_locale";
 export const FA_LOCALE_ENABLED = true;
 
 /**
- * Persian blog. Blog posts are per-locale documents, not translations of each
- * other (`lib/cms-blog.ts`), and there are no Persian posts yet — so `/fa/blog`
- * renders its empty state. Keep `false` to drop the blog from Persian
- * navigation, the sitemap and the hreflang map while the route itself stays
- * reachable for anyone holding a link. Flip to `true` once FA posts exist.
+ * Persian blog / R&D page. Posts are per-locale documents (`lib/cms-blog.ts`).
+ * The R&D chapters ship with FA CMS copy even when the article list is empty;
+ * keep this `true` so «بلاگ و تحقیق و توسعه» stays in Persian nav and sitemap.
  */
-export const FA_BLOG_ENABLED = false;
+export const FA_BLOG_ENABLED = true;
 
 export function isBlogEnabledForLocale(locale: Locale): boolean {
   if (locale === "fa") return FA_BLOG_ENABLED;

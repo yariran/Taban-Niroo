@@ -61,7 +61,7 @@ export default async function BlogPage({
       <section className="bg-background">
         <div className="px-6 pb-24 md:px-12 md:pb-28 lg:px-20 lg:pb-32">
           <p className="mb-10 border-t border-border pt-12 text-xs font-semibold uppercase tracking-widest text-brand-burgundy md:mb-12 md:pt-16">
-            Articles &amp; field notes
+            {dict.sections.blogArticlesEyebrow}
           </p>
           {posts.length > 0 ? (
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -95,14 +95,14 @@ export default async function BlogPage({
                       <p className="text-xs font-semibold uppercase tracking-widest text-brand-burgundy">
                         {post.publishedAt
                           ? new Date(post.publishedAt).toLocaleDateString(
-                              "en-GB",
+                              lang === "fa" ? "fa-IR" : "en-GB",
                               {
                                 year: "numeric",
                                 month: "short",
                                 day: "numeric",
                               },
                             )
-                          : "Article"}
+                          : dict.sections.blogArticleFallback}
                       </p>
                       <h2 className="mt-3 text-xl font-semibold text-brand-navy">
                         <LocaleLink
@@ -122,7 +122,7 @@ export default async function BlogPage({
                       href={`/blog/${post.slug}`}
                       className="mt-6 text-xs font-medium uppercase tracking-wider text-brand-burgundy hover:text-brand-burgundy-strong"
                     >
-                      Read article →
+                      {dict.sections.blogReadArticle}
                     </LocaleLink>
                   </div>
                 </article>

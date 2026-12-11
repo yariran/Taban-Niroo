@@ -27,64 +27,117 @@ type Criterion = {
   description: string;
 };
 
-const CRITERIA: readonly Criterion[] = [
-  {
-    number: "01",
-    title: "Alternating shed classification",
-    description:
-      "Verifying shed overhang differences meet the standard's thresholds for effective self-cleaning.",
-  },
-  {
-    number: "02",
-    title: "Spacing versus shed overhang (s/p ratio)",
-    description:
-      "Ensuring shed geometry avoids the risk of shed-to-shed arcing.",
-  },
-  {
-    number: "03",
-    title: "Minimum distance between sheds",
-    description:
-      "One of the most critical checks in profile evaluation, since insufficient shed spacing can negate the benefit of added creepage distance entirely.",
-  },
-  {
-    number: "04",
-    title: "Creepage distance versus clearance (l/d ratio)",
-    description:
-      "A localized check against arc bridging in deep, narrow sections of the profile.",
-  },
-  {
-    number: "05",
-    title: "Shed angle",
-    description:
-      "Balanced to allow effective natural washing without compromising creepage performance.",
-  },
-  {
-    number: "06",
-    title: "Creepage factor (CF)",
-    description:
-      "A global density check confirming the overall design meets pollution severity class requirements across SPS Class a through e.",
-  },
-];
+const CRITERIA = {
+  en: [
+    {
+      number: "01",
+      title: "Alternating shed classification",
+      description:
+        "Verifying shed overhang differences meet the standard's thresholds for effective self-cleaning.",
+    },
+    {
+      number: "02",
+      title: "Spacing versus shed overhang (s/p ratio)",
+      description:
+        "Ensuring shed geometry avoids the risk of shed-to-shed arcing.",
+    },
+    {
+      number: "03",
+      title: "Minimum distance between sheds",
+      description:
+        "One of the most critical checks in profile evaluation, since insufficient shed spacing can negate the benefit of added creepage distance entirely.",
+    },
+    {
+      number: "04",
+      title: "Creepage distance versus clearance (l/d ratio)",
+      description:
+        "A localized check against arc bridging in deep, narrow sections of the profile.",
+    },
+    {
+      number: "05",
+      title: "Shed angle",
+      description:
+        "Balanced to allow effective natural washing without compromising creepage performance.",
+    },
+    {
+      number: "06",
+      title: "Creepage factor (CF)",
+      description:
+        "A global density check confirming the overall design meets pollution severity class requirements across SPS Class a through e.",
+    },
+  ],
+  fa: [
+    {
+      number: "01",
+      title: "طبقه‌بندی چترهای متناوب",
+      description:
+        "تأیید اینکه اختلاف بیرون‌زدگی چترها با آستانه‌های استاندارد برای خودتمیزشوندگی مؤثر هم‌خوان است.",
+    },
+    {
+      number: "02",
+      title: "فاصله در برابر بیرون‌زدگی چتر (نسبت s/p)",
+      description: "اطمینان از هندسه‌ای که خطر قوس بین‌چتری را کم کند.",
+    },
+    {
+      number: "03",
+      title: "حداقل فاصله بین چترها",
+      description:
+        "یکی از حیاتی‌ترین کنترل‌های ارزیابی پروفیل — فاصلهٔ ناکافی می‌تواند سود فاصلهٔ خزشی اضافه را بی‌اثر کند.",
+    },
+    {
+      number: "04",
+      title: "فاصلهٔ خزشی در برابر فاصلهٔ آزاد (نسبت l/d)",
+      description:
+        "کنترل موضعی در برابر پل‌زدن قوس در بخش‌های عمیق و باریک پروفیل.",
+    },
+    {
+      number: "05",
+      title: "زاویهٔ چتر",
+      description: "تعادل میان شستشوی طبیعی مؤثر و حفظ عملکرد خزشی.",
+    },
+    {
+      number: "06",
+      title: "ضریب خزش (CF)",
+      description:
+        "کنترل سراسری چگالی برای اطمینان از برآورده‌شدن الزامات کلاس شدت آلودگی از SPS Class a تا e.",
+    },
+  ],
+} as const satisfies Record<"en" | "fa", readonly Criterion[]>;
 
-const CLOSING =
-  "Each of our long rod insulator designs is verified against every one of these parameters before production — not just tested after the fact. This calculation-first approach is what allows us to confidently specify our products for the heavy pollution, coastal, and desert environments common across our served markets.";
+const CLOSING = {
+  en: "Each of our long rod insulator designs is verified against every one of these parameters before production — not just tested after the fact. This calculation-first approach is what allows us to confidently specify our products for the heavy pollution, coastal, and desert environments common across our served markets.",
+  fa: "هر طراحی مقرهٔ Long Rod ما پیش از تولید در برابر تک‌تک این پارامترها تأیید می‌شود — نه فقط پس از ساخت. همین رویکرد محاسبه‌محور است که اجازه می‌دهد محصولات را با اطمینان برای آلودگی سنگین، سواحل و محیط‌های بیابانی بازارهای تحت پوشش مشخص کنیم.",
+} as const;
 
 export function PollutionPerformanceSection({
   cms,
 }: { cms?: ContentBlock } = {}) {
   const locale = useLocale();
+  const loc = locale === "fa" ? "fa" : "en";
   const dict = getDictionarySync(locale);
-  const eyebrow = cmsText(cms, "eyebrow", "Pollution performance engineering");
-  const title = cmsText(cms, "title", "Every shed profile,");
+  const eyebrow = cmsText(
+    cms,
+    "eyebrow",
+    loc === "fa" ? "مهندسی عملکرد در آلودگی" : "Pollution performance engineering",
+  );
+  const title = cmsText(
+    cms,
+    "title",
+    loc === "fa" ? "هر پروفیل چتری،" : "Every shed profile,",
+  );
   const titleLine2 = cmsText(
     cms,
     "titleLine2",
-    "calculated against IEC 60815-3",
+    loc === "fa"
+      ? "در برابر IEC 60815-3 محاسبه می‌شود"
+      : "calculated against IEC 60815-3",
   );
   const lead = cmsText(
     cms,
     "body",
-    "Shed profile design isn't a matter of aesthetics — it's a set of precise engineering parameters that determine how an insulator performs under real-world pollution and moisture conditions. Our R&D team calculates every long rod insulator design against the full set of IEC/TS 60815-3 criteria, including:",
+    loc === "fa"
+      ? "طراحی پروفیل چتری زیبایی‌شناسی نیست — مجموعه‌ای از پارامترهای دقیق مهندسی است که عملکرد مقره را در آلودگی و رطوبت واقعی تعیین می‌کند. تیم تحقیق و توسعه هر طراحی Long Rod را در برابر مجموعهٔ کامل معیارهای IEC/TS 60815-3 می‌سنجد، از جمله:"
+      : "Shed profile design isn't a matter of aesthetics — it's a set of precise engineering parameters that determine how an insulator performs under real-world pollution and moisture conditions. Our R&D team calculates every long rod insulator design against the full set of IEC/TS 60815-3 criteria, including:",
   );
 
   const cmsItems =
@@ -96,7 +149,7 @@ export function PollutionPerformanceSection({
           title: i.label,
           description: i.body!.trim(),
         }))
-      : CRITERIA;
+      : CRITERIA[loc];
 
   return (
     <section className="bg-background" aria-labelledby="pollution-heading">
@@ -158,7 +211,7 @@ export function PollutionPerformanceSection({
 
           <RevealBlock>
             <p className="mt-12 max-w-3xl border-t border-border pt-10 text-base leading-relaxed text-muted-foreground md:mt-14 md:pt-12 md:text-lg">
-              {CLOSING}
+              {CLOSING[loc]}
             </p>
           </RevealBlock>
         </div>

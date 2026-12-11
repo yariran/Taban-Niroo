@@ -21,7 +21,7 @@ export const fa: Dictionary = {
     decline: "رد کردن",
   },
   intro: {
-    tagline: "Power Transmission",
+    tagline: "انتقال نیرو",
     skip: "رد شدن",
   },
   home: {
@@ -315,6 +315,9 @@ export const fa: Dictionary = {
       "تابان نیرو — مقرهٔ کامپوزیتی، مقرهٔ هیبریدی و بوشینگ ترانسفورماتور برای انتقال نیروی فشار قوی",
     philosophySummary:
       "لوازم کامپوزیتی فشار قوی. مقرهٔ Long Rod، اتکایی و هیبریدی. بوشینگ ترانسفورماتور. تست‌شده بر اساس IEC. 6-1000 kV.",
+    blogArticlesEyebrow: "مقالات و یادداشت‌های میدانی",
+    blogReadArticle: "خواندن مطلب ←",
+    blogArticleFallback: "مقاله",
     blogEmptyEyebrow: "یادداشت‌های تحقیق و توسعه",
     blogEmptyBody:
       "مقالات فنی دربارهٔ عایق کامپوزیتی، تست IEC و عملکرد میدانی اینجا منتشر می‌شود. در این فاصله، کاتالوگ محصولات را ببینید یا استعلام پروژه بفرستید.",

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { PollutionPerformanceSection } from "@/components/sections/pollution-performance-section";
 import { BlurReveal } from "@/components/ui/blur-reveal";
+import { useLocale } from "@/components/locale-link";
 import type { ContentBlock } from "@/lib/cms-content";
 import { cmsText } from "@/lib/cms-resolve";
 import { SITE_IMAGES } from "@/lib/site-images";
@@ -21,44 +22,82 @@ type Criterion = {
  * `PollutionPerformanceSection` so the cinematic and static renderings never
  * drift. CMS items override them the same way.
  */
-const CRITERIA: readonly Criterion[] = [
-  {
-    number: "01",
-    title: "Alternating shed classification",
-    description:
-      "Verifying shed overhang differences meet the standard's thresholds for effective self-cleaning.",
-  },
-  {
-    number: "02",
-    title: "Spacing versus shed overhang (s/p)",
-    description:
-      "Ensuring shed geometry avoids the risk of shed-to-shed arcing.",
-  },
-  {
-    number: "03",
-    title: "Minimum distance between sheds",
-    description:
-      "One of the most critical checks in profile evaluation — insufficient spacing can negate the benefit of added creepage distance entirely.",
-  },
-  {
-    number: "04",
-    title: "Creepage versus clearance (l/d)",
-    description:
-      "A localised check against arc bridging in deep, narrow sections of the profile.",
-  },
-  {
-    number: "05",
-    title: "Shed angle",
-    description:
-      "Balanced to allow effective natural washing without compromising creepage performance.",
-  },
-  {
-    number: "06",
-    title: "Creepage factor (CF)",
-    description:
-      "A global density check confirming the design meets pollution severity class requirements across SPS Class a through e.",
-  },
-];
+const CRITERIA = {
+  en: [
+    {
+      number: "01",
+      title: "Alternating shed classification",
+      description:
+        "Verifying shed overhang differences meet the standard's thresholds for effective self-cleaning.",
+    },
+    {
+      number: "02",
+      title: "Spacing versus shed overhang (s/p)",
+      description:
+        "Ensuring shed geometry avoids the risk of shed-to-shed arcing.",
+    },
+    {
+      number: "03",
+      title: "Minimum distance between sheds",
+      description:
+        "One of the most critical checks in profile evaluation — insufficient spacing can negate the benefit of added creepage distance entirely.",
+    },
+    {
+      number: "04",
+      title: "Creepage versus clearance (l/d)",
+      description:
+        "A localised check against arc bridging in deep, narrow sections of the profile.",
+    },
+    {
+      number: "05",
+      title: "Shed angle",
+      description:
+        "Balanced to allow effective natural washing without compromising creepage performance.",
+    },
+    {
+      number: "06",
+      title: "Creepage factor (CF)",
+      description:
+        "A global density check confirming the design meets pollution severity class requirements across SPS Class a through e.",
+    },
+  ],
+  fa: [
+    {
+      number: "01",
+      title: "طبقه‌بندی چترهای متناوب",
+      description:
+        "تأیید اینکه اختلاف بیرون‌زدگی چترها با آستانه‌های استاندارد برای خودتمیزشوندگی مؤثر هم‌خوان است.",
+    },
+    {
+      number: "02",
+      title: "فاصله در برابر بیرون‌زدگی چتر (s/p)",
+      description: "اطمینان از هندسه‌ای که خطر قوس بین‌چتری را کم کند.",
+    },
+    {
+      number: "03",
+      title: "حداقل فاصله بین چترها",
+      description:
+        "یکی از حیاتی‌ترین کنترل‌های ارزیابی پروفیل — فاصلهٔ ناکافی می‌تواند سود فاصلهٔ خزشی اضافه را بی‌اثر کند.",
+    },
+    {
+      number: "04",
+      title: "خزش در برابر فاصلهٔ آزاد (l/d)",
+      description:
+        "کنترل موضعی در برابر پل‌زدن قوس در بخش‌های عمیق و باریک پروفیل.",
+    },
+    {
+      number: "05",
+      title: "زاویهٔ چتر",
+      description: "تعادل میان شستشوی طبیعی مؤثر و حفظ عملکرد خزشی.",
+    },
+    {
+      number: "06",
+      title: "ضریب خزش (CF)",
+      description:
+        "کنترل سراسری چگالی برای اطمینان از برآورده‌شدن الزامات کلاس شدت آلودگی از SPS Class a تا e.",
+    },
+  ],
+} as const satisfies Record<"en" | "fa", readonly Criterion[]>;
 
 /**
  * Act II — the pinned criteria runway.
@@ -72,6 +111,8 @@ const CRITERIA: readonly Criterion[] = [
  * order, with no runway and no video-style motion.
  */
 export function RnDCinemaCriteria({ cms }: { cms?: ContentBlock } = {}) {
+  const locale = useLocale();
+  const loc = locale === "fa" ? "fa" : "en";
   const trackRef = useRef<HTMLDivElement>(null);
   const reduceMotion = usePrefersReducedMotion();
   const { band } = useScrollScene(trackRef, { disabled: reduceMotion });
@@ -85,15 +126,21 @@ export function RnDCinemaCriteria({ cms }: { cms?: ContentBlock } = {}) {
           title: i.label,
           description: i.body!.trim(),
         }))
-      : CRITERIA;
+      : CRITERIA[loc];
 
   const introPlate = SITE_IMAGES.pollutionCriteriaIntro;
   const plates = SITE_IMAGES.pollutionCriteria;
-  const title = cmsText(cms, "title", "Every shed profile,");
+  const title = cmsText(
+    cms,
+    "title",
+    loc === "fa" ? "هر پروفیل چتری،" : "Every shed profile,",
+  );
   const titleLine2 = cmsText(
     cms,
     "titleLine2",
-    "calculated against IEC 60815-3",
+    loc === "fa"
+      ? "در برابر IEC 60815-3 محاسبه می‌شود"
+      : "calculated against IEC 60815-3",
   );
 
   // Reduced motion: hand the whole act back to the verified static section.
@@ -224,7 +271,13 @@ export function RnDCinemaCriteria({ cms }: { cms?: ContentBlock } = {}) {
               style={{ opacity: 1 - band(0.1, 0.16) }}
             >
               <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-brand-orange md:text-[11px]">
-                {cmsText(cms, "eyebrow", "Pollution performance engineering")}
+                {cmsText(
+                  cms,
+                  "eyebrow",
+                  loc === "fa"
+                    ? "مهندسی عملکرد در آلودگی"
+                    : "Pollution performance engineering",
+                )}
               </p>
               <BlurReveal
                 as="p"
