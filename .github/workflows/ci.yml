@@ -28,6 +28,24 @@ jobs:
       - name: Install
         run: npm ci
 
+      # Yekan Bakh is gitignored (commercial Fontiran face; public repo).
+      # Split across two secrets — Actions secrets cap at 64 KB and the
+      # base64 of the .woff2 sits just over that when stored as one value.
+      - name: Install licensed Yekan Bakh font
+        env:
+          YEKAN_BAKH_WOFF2_A: ${{ secrets.YEKAN_BAKH_WOFF2_A }}
+          YEKAN_BAKH_WOFF2_B: ${{ secrets.YEKAN_BAKH_WOFF2_B }}
+        run: |
+          if [ -z "${YEKAN_BAKH_WOFF2_A}" ] || [ -z "${YEKAN_BAKH_WOFF2_B}" ]; then
+            echo "Missing YEKAN_BAKH_WOFF2_A / YEKAN_BAKH_WOFF2_B secrets"
+            exit 1
+          fi
+          mkdir -p fonts/yekan-bakh
+          printf '%s%s' "${YEKAN_BAKH_WOFF2_A}" "${YEKAN_BAKH_WOFF2_B}" \
+            | base64 --decode > fonts/yekan-bakh/yekan-bakh-wght.woff2
+          # Sanity: woff2 signature is the ASCII tag "wOF2"
+          head -c 4 fonts/yekan-bakh/yekan-bakh-wght.woff2 | grep -q wOF2
+
       - name: Lint
         run: npm run lint
 
@@ -40,6 +58,10 @@ jobs:
           CMS_ADMIN_PASSWORD: ci-build-password-not-for-prod
           CMS_SESSION_SECRET: ci-build-session-secret-32chars
           NEXT_PUBLIC_SITE_URL: https://www.taban-niroo.com
+          # Also available to prebuild/ensure-yekan-bakh.mjs if the install
+          # step above is skipped on a fork without secrets.
+          YEKAN_BAKH_WOFF2_A: ${{ secrets.YEKAN_BAKH_WOFF2_A }}
+          YEKAN_BAKH_WOFF2_B: ${{ secrets.YEKAN_BAKH_WOFF2_B }}
 
       - name: Cache Playwright browsers
         uses: actions/cache@v4
