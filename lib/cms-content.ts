@@ -6,7 +6,7 @@ import {
   isLocale,
   type Locale,
 } from "@/lib/i18n";
-import { getLocale } from "@/lib/i18n/get-dictionary";
+import { getRequestLocale } from "@/lib/i18n/request-locale";
 
 const STRING_KEYS = [
   "eyebrow",
@@ -182,7 +182,9 @@ export async function getSiteContent(
 ): Promise<SiteContent> {
   try {
     const loc =
-      locale && isLocale(locale) ? locale : await getLocale();
+      locale && isLocale(locale)
+        ? locale
+        : (getRequestLocale() ?? DEFAULT_LOCALE);
     const primary = await readLocaleFile(loc);
     if (loc === DEFAULT_LOCALE) return primary;
     const en = await readLocaleFile(DEFAULT_LOCALE);

@@ -10,7 +10,11 @@ import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import type { ContentBlock } from "@/lib/cms-content-types";
 import { cmsText } from "@/lib/cms-resolve";
 import { useLocale } from "@/components/locale-link";
-import { MATERIALS_STEPS_COPY, pickLocale } from "@/lib/i18n/section-copy";
+import {
+  MATERIALS_STEP_SPECS,
+  MATERIALS_STEPS_COPY,
+  pickLocale,
+} from "@/lib/i18n/section-copy";
 import { pageHeadingScale } from "@/lib/i18n/type-scale";
 import { cn } from "@/lib/utils";
 import styles from "./materials-scrollytelling.module.css";
@@ -57,56 +61,22 @@ type Step = {
   specs: readonly { label: string; value: string }[];
 };
 
-const STEP_META: readonly Omit<Step, "title" | "body">[] = [
-  {
-    id: "core",
-    num: "01",
-    readout: "ECR CORE",
-    specs: [
-      { label: "Function", value: "Load path" },
-      { label: "Grade", value: "ECR / FRP" },
-      { label: "Failure mode addressed", value: "Brittle fracture" },
-    ],
-  },
-  {
-    id: "housing",
-    num: "02",
-    readout: "HTV SILICONE HOUSING",
-    specs: [
-      { label: "Function", value: "Insulation + shedding" },
-      { label: "Property", value: "Hydrophobicity recovery" },
-      { label: "Standard", value: "IEC 62217" },
-    ],
-  },
-  {
-    id: "fittings",
-    num: "03",
-    readout: "GALVANISED FITTINGS",
-    specs: [
-      { label: "Function", value: "Attachment + field control" },
-      { label: "Protection", value: "Hot-dip galvanised" },
-      { label: "Verified to", value: "420 kV" },
-    ],
-  },
-  {
-    id: "junction",
-    num: "04",
-    readout: "TRIPLE JUNCTION",
-    specs: [
-      { label: "Result", value: "No moisture ingress" },
-      { label: "Eliminates", value: "PD pathway" },
-      { label: "Standard", value: "IEC 61109" },
-    ],
-  },
+const STEP_META: readonly Omit<Step, "title" | "body" | "specs">[] = [
+  { id: "core", num: "01", readout: "ECR CORE" },
+  { id: "housing", num: "02", readout: "HTV SILICONE HOUSING" },
+  { id: "fittings", num: "03", readout: "GALVANISED FITTINGS" },
+  { id: "junction", num: "04", readout: "TRIPLE JUNCTION" },
 ];
 
 function useMaterialsSteps(): readonly Step[] {
   const locale = useLocale();
   const copy = pickLocale(MATERIALS_STEPS_COPY, locale);
+  const specs = pickLocale(MATERIALS_STEP_SPECS, locale);
   return STEP_META.map((meta, i) => ({
     ...meta,
     title: copy[i]!.title,
     body: copy[i]!.body,
+    specs: specs[i]!,
   }));
 }
 export function MaterialsScrollytellingSection({

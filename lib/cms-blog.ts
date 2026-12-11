@@ -4,7 +4,7 @@ import {
   isLocale,
   type Locale,
 } from "@/lib/i18n";
-import { getLocale } from "@/lib/i18n/get-dictionary";
+import { getRequestLocale } from "@/lib/i18n/request-locale";
 
 export type BlogPostStatus = "draft" | "published";
 
@@ -67,11 +67,7 @@ export async function writeBlogManifest(
 
 async function resolveLocale(locale?: Locale): Promise<Locale> {
   if (locale && isLocale(locale)) return locale;
-  try {
-    return await getLocale();
-  } catch {
-    return DEFAULT_LOCALE;
-  }
+  return getRequestLocale() ?? DEFAULT_LOCALE;
 }
 
 export async function getPublishedPosts(

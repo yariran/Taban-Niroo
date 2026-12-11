@@ -6,105 +6,90 @@ import { CookieConsent } from "@/components/cookie-consent";
 import { ConsentAnalytics } from "@/components/consent-analytics";
 import { SiteIntro } from "@/components/site-intro";
 import { LocaleDocumentSync } from "@/components/locale-document-sync";
+import { SkipToContent } from "@/components/skip-to-content";
 import { getSiteUrl } from "@/lib/site-url";
-import { ORGANIZATION_SAME_AS, brandMark, hreflangAlternates, pageSeoCopy } from "@/lib/seo";
-import { getLocale } from "@/lib/i18n/get-dictionary";
-import { dirFor, localeHtmlLang, localeOg } from "@/lib/i18n";
+import { brandMark, hreflangAlternates, pageSeoCopy } from "@/lib/seo";
 import { yekanBakh } from "@/lib/fonts-fa";
 import { inter, oswald } from "@/lib/fonts-latin";
 import "./globals.css";
 
 const siteUrl = getSiteUrl();
+const defaultLocale = "en" as const;
+const home = pageSeoCopy("home", defaultLocale);
+const brand = brandMark(defaultLocale);
 
-export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
-  const home = pageSeoCopy("home", locale);
-  const brand = brandMark(locale);
-
-  return {
-    metadataBase: new URL(siteUrl),
-    title: {
-      default: home.title,
-      template: locale === "fa" ? `%s | ${brand}` : `%s | ${brand}`,
-    },
+/**
+ * Root shell is intentionally locale-agnostic: no `headers()` / `cookies()`.
+ * Locale-specific title/OG/JSON-LD live under `app/[lang]/`. A tiny blocking
+ * script mirrors the URL segment onto `lang` / `dir` / body font class before
+ * paint so FA does not flash LTR/Inter.
+ */
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: home.title,
+    template: `%s | ${brand}`,
+  },
+  description: home.description,
+  applicationName: brand,
+  authors: [{ name: "Taban Niroo · Dena Power Line Insulators" }],
+  creator: brand,
+  publisher: brand,
+  keywords: [
+    "composite insulator",
+    "high-voltage insulator",
+    "silicone insulator",
+    "hybrid insulator",
+    "transformer bushing",
+    "cable accessories",
+    "IEC 61109",
+    "IEC 62217",
+    "DPL",
+    "Dena Power Line",
+    "power transmission",
+    "Iran insulator manufacturer",
+    "عایق کامپوزیتی",
+    "تابان نیرو",
+  ],
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    alternateLocale: ["fa_IR"],
+    siteName: brand,
+    title: home.title,
     description: home.description,
-    applicationName: brand,
-    authors: [{ name: "Taban Niroo · Dena Power Line Insulators" }],
-    creator: brand,
-    publisher: brand,
-    keywords:
-      locale === "fa"
-        ? [
-            "مقره کامپوزیتی",
-            "عایق فشار قوی",
-            "مقره سیلیکونی",
-            "مقره هیبریدی",
-            "بوشینگ ترانسفورماتور",
-            "متعلقات کابل",
-            "IEC 61109",
-            "IEC 62217",
-            "تابان نیرو",
-            "تولیدکننده مقره ایران",
-          ]
-        : [
-            "composite insulator",
-            "high-voltage insulator",
-            "silicone insulator",
-            "hybrid insulator",
-            "transformer bushing",
-            "cable accessories",
-            "IEC 61109",
-            "IEC 62217",
-            "DPL",
-            "Dena Power Line",
-            "power transmission",
-            "Iran insulator manufacturer",
-            "عایق کامپوزیتی",
-            "تابان نیرو",
-          ],
-    robots: { index: true, follow: true },
-    openGraph: {
-      type: "website",
-      locale: localeOg(locale),
-      alternateLocale: locale === "fa" ? ["en_US"] : ["fa_IR"],
-      siteName: brand,
-      title: home.title,
-      description: home.description,
-      url: `/${locale}`,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: home.title,
-      description: home.description,
-    },
-    icons: {
-      // The .ico stays first so legacy browsers and search crawlers that only
-      // probe /favicon.ico still resolve the mark. The tile reads the same in
-      // light and dark, so no per-scheme variants are needed.
-      icon: [
-        { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
-        { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
-        { url: "/favicon-48x48.png", type: "image/png", sizes: "48x48" },
-        { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
-        { url: "/icon.svg", type: "image/svg+xml" },
-      ],
-      shortcut: "/favicon.ico",
-      apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
-      other: [{ rel: "mask-icon", url: "/safari-pinned-tab.svg", color: "#15171A" }],
-    },
-    alternates: {
-      canonical: `/${locale}`,
-      languages: hreflangAlternates("/"),
-    },
-    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-      ? {
-          verification: {
-            google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
-          },
-        }
-      : {}),
-  };
-}
+    url: `/${defaultLocale}`,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: home.title,
+    description: home.description,
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon-48x48.png", type: "image/png", sizes: "48x48" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
+    other: [{ rel: "mask-icon", url: "/safari-pinned-tab.svg", color: "#15171A" }],
+  },
+  alternates: {
+    canonical: `/${defaultLocale}`,
+    languages: hreflangAlternates("/"),
+  },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
+};
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -118,112 +103,18 @@ export const viewport: Viewport = {
   ],
 };
 
-export default async function RootLayout({
+const LOCALE_BOOTSTRAP = `(function(){try{var s=location.pathname.split("/")[1]||"";var fa=s==="fa";var h=document.documentElement;h.lang=fa?"fa":"en";h.setAttribute("dir",fa?"rtl":"ltr");var b=document.body;if(b){if(fa){b.classList.add("font-fa");b.classList.remove("font-sans")}else{b.classList.add("font-sans");b.classList.remove("font-fa")}}}catch(e){}})();`;
+
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const locale = await getLocale();
-  const dir = dirFor(locale);
-  const lang = localeHtmlLang(locale);
-  const home = pageSeoCopy("home", locale);
-  const brand = brandMark(locale);
-
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${siteUrl}#organization`,
-        name: locale === "fa" ? "تابان نیرو" : "Taban Niroo",
-        alternateName:
-          locale === "fa"
-            ? "Taban Niroo"
-            : "تابان نیرو",
-        legalName: "Taban Niroo · Dena Power Line Insulators",
-        url: `${siteUrl}/${locale}`,
-        logo: `${siteUrl}/icon-512.png`,
-        image: `${siteUrl}/icon-512.png`,
-        foundingDate: "1997",
-        description: home.description,
-        inLanguage: lang,
-        areaServed: [
-          "IR",
-          "IQ",
-          "AF",
-          "TR",
-          "GH",
-          "LR",
-          "MA",
-          "SO",
-          "GR",
-          "PE",
-          "CO",
-        ],
-        knowsAbout:
-          locale === "fa"
-            ? [
-                "مقره کامپوزیتی فشار قوی",
-                "مقره هیبریدی",
-                "بوشینگ ترانسفورماتور",
-                "متعلقات کابل",
-                "IEC 61109",
-                "IEC 62217",
-              ]
-            : [
-                "High-voltage composite insulators",
-                "Hybrid insulators",
-                "Transformer bushings",
-                "Cable accessories",
-                "IEC 61109",
-                "IEC 62217",
-              ],
-        address: [
-          {
-            "@type": "PostalAddress",
-            name: locale === "fa" ? "دفتر مرکزی" : "Headquarters",
-            streetAddress: "Taban Niroo Bldg, Shiraz Especial Economic Zone",
-            addressLocality: "Shiraz",
-            addressRegion: "Fars",
-            addressCountry: "IR",
-          },
-          {
-            "@type": "PostalAddress",
-            name: locale === "fa" ? "دفتر تهران" : "Tehran office",
-            streetAddress: "Office 9, No. 64, Saeedi Ave, Africa Blvd",
-            addressLocality: "Tehran",
-            addressCountry: "IR",
-          },
-        ],
-        contactPoint: [
-          {
-            "@type": "ContactPoint",
-            telephone: "+98-71-3717-5115",
-            contactType: "sales",
-            email: "info@taban-niroo.com",
-            areaServed: "Worldwide",
-            availableLanguage: ["en", "fa"],
-          },
-        ],
-        sameAs: [...ORGANIZATION_SAME_AS],
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${siteUrl}#website`,
-        url: `${siteUrl}/${locale}`,
-        name: brand,
-        publisher: { "@id": `${siteUrl}#organization` },
-        inLanguage: lang,
-        description: home.description,
-      },
-    ],
-  };
-
   return (
     <html
-      lang={lang}
-      dir={dir}
-      className={`${inter.variable} ${oswald.variable} ${yekanBakh.variable} ${locale === "fa" ? yekanBakh.className : inter.className}`}
+      lang="en"
+      dir="ltr"
+      className={`${inter.variable} ${oswald.variable} ${yekanBakh.variable} ${inter.className}`}
       suppressHydrationWarning
     >
       {/*
@@ -242,15 +133,12 @@ export default async function RootLayout({
 
         What this costs: a genuine mismatch in <body>'s OWN attributes
         would no longer warn. That is a narrow blind spot — the only
-        attribute here is a className derived from `locale`, which is
-        resolved on the server from the route segment and cannot differ on
-        the client. Mismatches anywhere inside the body still report
-        normally.
+        attribute here is a className derived from the path bootstrap /
+        LocaleDocumentSync, which settles to the URL locale. Mismatches
+        anywhere inside the body still report normally.
       */}
-      <body
-        className={locale === "fa" ? "font-fa antialiased" : "font-sans antialiased"}
-        suppressHydrationWarning
-      >
+      <body className="font-sans antialiased" suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: LOCALE_BOOTSTRAP }} />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -258,22 +146,11 @@ export default async function RootLayout({
           disableTransitionOnChange
         >
           <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(structuredData),
-            }}
-          />
-          <script
             dangerouslySetInnerHTML={{
               __html: `(function(){try{if(sessionStorage.getItem("tn-intro-v2")==="1")document.documentElement.dataset.tnIntro="done"}catch(e){}})();`,
             }}
           />
-          <a
-            href="#main-content"
-            className="fixed start-4 top-4 z-[100] -translate-y-[150%] rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background outline-offset-4 transition-transform duration-200 focus-visible:translate-y-0"
-          >
-            {locale === "fa" ? "پرش به محتوا" : "Skip to content"}
-          </a>
+          <SkipToContent />
           <LenisProvider />
           <LocaleDocumentSync />
           <SiteIntro />

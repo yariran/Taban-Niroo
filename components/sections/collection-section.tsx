@@ -8,8 +8,12 @@ import { RevealUp } from "@/components/ui/reveal-words";
 import { BEAT, EVIDENCE, STATEMENT } from "@/lib/motion-roles";
 import type { ContentBlock } from "@/lib/cms-content";
 import { cmsText } from "@/lib/cms-resolve";
+import { useLocale } from "@/components/locale-link";
+import { getDictionarySync } from "@/lib/i18n/dictionary-catalog";
 
 export function CollectionSection({ cms }: { cms?: ContentBlock } = {}) {
+  const locale = useLocale();
+  const dict = getDictionarySync(locale);
   const eyebrow = cmsText(cms, "eyebrow", "Projects & Partners");
   const title = cmsText(cms, "title", "Global Partner Footprint");
   const body = cmsText(
@@ -17,14 +21,8 @@ export function CollectionSection({ cms }: { cms?: ContentBlock } = {}) {
     "body",
     "International installations and partner collaborations across strategic markets in the Middle East, Africa, Europe, and South America.",
   );
-  /*
-    Literals, not `cmsText`: `ContentBlock` is a fixed schema (eyebrow,
-    title, body, cta…) with no slot for these, and widening it would mean
-    a migration plus admin fields for six words. They match the map's own
-    labels, which are literals for the same reason.
-  */
-  const legendHome = "Headquarters";
-  const legendMarket = "Active market";
+  const legendHome = dict.map.headquarters;
+  const legendMarket = dict.map.activeMarket;
 
   /*
     The figures come from the CMS where an editor has filled the block's
@@ -39,9 +37,9 @@ export function CollectionSection({ cms }: { cms?: ContentBlock } = {}) {
     live sum of map pins — those stay in `totals` for the country cards.
   */
   const stats = [
-    { value: "+15", label: "Markets" },
-    { value: "+550", label: "Projects" },
-    { value: totals.since, label: "Since" },
+    { value: "+15", label: dict.map.markets },
+    { value: "+550", label: dict.map.projects },
+    { value: totals.since, label: dict.map.since },
   ];
 
   return (

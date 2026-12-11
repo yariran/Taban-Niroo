@@ -54,11 +54,7 @@ export function CEOSection({
   const [lead, ...rest] = paragraphs;
   const image = cmsImage(cms, SITE_IMAGES.ceoPortrait) ?? SITE_IMAGES.ceoPortrait;
 
-  const closingQuote = cmsText(
-    closing,
-    "body",
-    "At Taban Niroo we will continue to supply products our clients can use without any concerns — and keep improving the quality of our products and craftsmanship, as well as production efficiency, to increase our credibility.",
-  );
+  const closingQuote = cmsText(closing, "body", dict.ceo.closingQuote);
   const closingImage =
     cmsImage(closing, SITE_IMAGES.testimonials) ?? SITE_IMAGES.testimonials;
 
@@ -124,7 +120,7 @@ export function CEOSection({
                 </p>
                 {/* `/80` measured 3.75:1 light on 10px — under 4.5. */}
                 <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                  October 2024
+                  {dict.ceo.dateline}
                 </p>
               </figcaption>
             </figure>

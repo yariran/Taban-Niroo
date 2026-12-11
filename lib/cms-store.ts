@@ -1,11 +1,15 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { unstable_cache } from "next/cache";
 import { put, del, list } from "@vercel/blob";
 import { mimeMatchesSniff, sniffImageMime } from "@/lib/image-sniff";
 
 export function blobConfigured(): boolean {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN?.trim());
 }
+
+/** Marketing CMS can lag a few minutes; admin writes still hit Blob directly. */
+const CMS_READ_REVALIDATE_SECONDS = 300;
 
 const LOCAL_DATA_DIR = path.join(process.cwd(), "data");
 const LOCAL_UPLOAD_DIR = path.join(process.cwd(), "public", "uploads", "cms");
@@ -27,6 +31,27 @@ async function readLocalCmsJson<T>(pathname: string): Promise<T | null> {
 }
 
 /**
+ * Blob `list` + JSON fetch — cached across requests. The previous path
+ * called `list()` on every SSR even when the JSON fetch itself was
+ * revalidated, which dominated TTFB on /fa and /en.
+ */
+const readBlobCmsJsonCached = unstable_cache(
+  async (pathname: string): Promise<string | null> => {
+    const token = process.env.BLOB_READ_WRITE_TOKEN;
+    const { blobs } = await list({ prefix: pathname, limit: 5, token });
+    const hit = blobs.find((b) => b.pathname === pathname);
+    if (!hit) return null;
+    const res = await fetch(hit.url, {
+      next: { revalidate: CMS_READ_REVALIDATE_SECONDS },
+    });
+    if (!res.ok) return null;
+    return await res.text();
+  },
+  ["cms-blob-json-v1"],
+  { revalidate: CMS_READ_REVALIDATE_SECONDS },
+);
+
+/**
  * Read CMS JSON: Blob when configured, otherwise (or on Blob miss) the
  * committed `data/` seed. Skipping disk when Blob is empty was the live
  * `/fa` English leak — `getSiteContent` merged empty FA onto empty EN and
@@ -35,15 +60,9 @@ async function readLocalCmsJson<T>(pathname: string): Promise<T | null> {
 export async function readCmsJson<T>(pathname: string, fallback: T): Promise<T> {
   try {
     if (blobConfigured()) {
-      const token = process.env.BLOB_READ_WRITE_TOKEN;
-      const { blobs } = await list({ prefix: pathname, limit: 5, token });
-      const hit = blobs.find((b) => b.pathname === pathname);
-      if (hit) {
-        // Public marketing pages revalidate; avoid no-store on every SSR.
-        const res = await fetch(hit.url, { next: { revalidate: 60 } });
-        if (res.ok) {
-          return (await res.json()) as T;
-        }
+      const raw = await readBlobCmsJsonCached(pathname);
+      if (raw != null) {
+        return JSON.parse(raw) as T;
       }
       const seeded = await readLocalCmsJson<T>(pathname);
       if (seeded != null) return seeded;

@@ -212,6 +212,10 @@ export type Dictionary = {
     roleShort: string;
     portraitAlt: string;
     plantAlt: string;
+    /** Dateline under the portrait, e.g. "October 2024". */
+    dateline: string;
+    /** Closing pull-quote when CMS `home.testimonials` body is empty. */
+    closingQuote: string;
   };
   map: {
     title: string;
@@ -220,6 +224,8 @@ export type Dictionary = {
     selectHint: string;
     projects: string;
     since: string;
+    /** Portfolio rail label (marketing floor, not pin count). */
+    markets: string;
     products: string;
     closeAria: string;
     /** `{name}` = country key / label */
@@ -535,6 +541,9 @@ export const en: Dictionary = {
     roleShort: "CEO, Taban Niroo",
     portraitAlt: "Asadollah Zamani, CEO of Taban Niroo",
     plantAlt: "Taban Niroo manufacturing, Shiraz Especial Economic Zone",
+    dateline: "October 2024",
+    closingQuote:
+      "At Taban Niroo we will continue to supply products our clients can use without any concerns — and keep improving the quality of our products and craftsmanship, as well as production efficiency, to increase our credibility.",
   },
   map: {
     title: "Global delivery footprint",
@@ -543,6 +552,7 @@ export const en: Dictionary = {
     selectHint: "Select a highlighted market",
     projects: "Projects",
     since: "Since",
+    markets: "Markets",
     products: "Products",
     closeAria: "Close {name} details",
     showDetailsAria: "Show {name} project details",

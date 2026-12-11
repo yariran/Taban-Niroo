@@ -126,6 +126,54 @@ export const MATERIALS_STEPS_COPY = {
   ],
 } as const;
 
+/** Stage readout rows beside each materials step (labels + values). */
+export const MATERIALS_STEP_SPECS = {
+  en: [
+    [
+      { label: "Function", value: "Load path" },
+      { label: "Grade", value: "ECR / FRP" },
+      { label: "Failure mode addressed", value: "Brittle fracture" },
+    ],
+    [
+      { label: "Function", value: "Insulation + shedding" },
+      { label: "Property", value: "Hydrophobicity recovery" },
+      { label: "Standard", value: "IEC 62217" },
+    ],
+    [
+      { label: "Function", value: "Attachment + field control" },
+      { label: "Protection", value: "Hot-dip galvanised" },
+      { label: "Verified to", value: "420 kV" },
+    ],
+    [
+      { label: "Result", value: "No moisture ingress" },
+      { label: "Eliminates", value: "PD pathway" },
+      { label: "Standard", value: "IEC 61109" },
+    ],
+  ],
+  fa: [
+    [
+      { label: "نقش", value: "مسیر بار" },
+      { label: "گرید", value: "ECR / FRP" },
+      { label: "حالت خرابی هدف", value: "شکست ترد" },
+    ],
+    [
+      { label: "نقش", value: "عایق + چتر" },
+      { label: "ویژگی", value: "بازیابی آب‌گریزی" },
+      { label: "استاندارد", value: "IEC 62217" },
+    ],
+    [
+      { label: "نقش", value: "اتصال + کنترل میدان" },
+      { label: "حفاظت", value: "گالوانیزهٔ گرم" },
+      { label: "تأیید تا", value: "420 kV" },
+    ],
+    [
+      { label: "نتیجه", value: "بدون نفوذ رطوبت" },
+      { label: "حذف می‌کند", value: "مسیر تخلیهٔ جزئی" },
+      { label: "استاندارد", value: "IEC 61109" },
+    ],
+  ],
+} as const;
+
 export const PATENT_CARDS = {
   en: [
     {

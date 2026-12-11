@@ -9,7 +9,7 @@ import {
 } from "@/lib/products";
 import { readCmsJson, writeCmsJson } from "@/lib/cms-store";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n";
-import { getLocale } from "@/lib/i18n/get-dictionary";
+import { getRequestLocale } from "@/lib/i18n/request-locale";
 import { tEn, type LocalizedString } from "@/lib/i18n/localize";
 
 /**
@@ -68,11 +68,7 @@ export async function getProducts(): Promise<Product[]> {
 
 async function resolveLocale(locale?: Locale): Promise<Locale> {
   if (locale && isLocale(locale)) return locale;
-  try {
-    return await getLocale();
-  } catch {
-    return DEFAULT_LOCALE;
-  }
+  return getRequestLocale() ?? DEFAULT_LOCALE;
 }
 
 /** Public catalogue — hidden omitted; text resolved for locale. */
