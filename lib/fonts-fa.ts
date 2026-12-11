@@ -31,7 +31,9 @@ export const yekanBakh = localFont({
   variable: "--font-yekan-bakh",
   display: "swap",
   adjustFontFallback: false,
-  preload: true,
+  /* Root layout is locale-agnostic for CDN HTML; FA path bootstrap + CSS
+     discover Yekan. Preloading here also wasted bytes on every /en page. */
+  preload: false,
   /**
    * Yekan Bakh has a notably small x-height — 450 per 1000 em, against
    * Vazirmatn's 528 and Inter's 546. Dropped in at the same px it reads

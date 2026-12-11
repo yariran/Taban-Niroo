@@ -1,30 +1,29 @@
-import { cookies, headers } from "next/headers";
+import { headers } from "next/headers";
 import {
   DEFAULT_LOCALE,
   isLocale,
-  LOCALE_COOKIE,
   type Locale,
 } from "@/lib/i18n";
 import {
   getDictionarySync,
   type Dictionary,
 } from "@/lib/i18n/dictionary-catalog";
+import { getRequestLocale } from "@/lib/i18n/request-locale";
 
 export type { Dictionary };
 
-/** Prefer middleware header, then cookie, then default. */
+/**
+ * Prefer locale set by `app/[lang]/layout` (static-safe). Fall back to the
+ * middleware `x-locale` header only outside that tree (e.g. root 404).
+ * Cookie fallback removed — it forced dynamic HTML on every marketing page.
+ */
 export async function getLocale(): Promise<Locale> {
+  const fromLayout = getRequestLocale();
+  if (fromLayout) return fromLayout;
+
   const h = await headers();
   const fromHeader = h.get("x-locale")?.trim() ?? "";
   if (isLocale(fromHeader)) return fromHeader;
-
-  try {
-    const jar = await cookies();
-    const fromCookie = jar.get(LOCALE_COOKIE)?.value?.trim() ?? "";
-    if (isLocale(fromCookie)) return fromCookie;
-  } catch {
-    /* cookies() unavailable in some static contexts */
-  }
 
   return DEFAULT_LOCALE;
 }

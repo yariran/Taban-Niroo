@@ -74,11 +74,16 @@ export function middleware(request: NextRequest) {
   const res = NextResponse.next({
     request: { headers: requestHeaders },
   });
-  res.cookies.set(LOCALE_COOKIE, pathLocale, {
-    path: "/",
-    maxAge: 60 * 60 * 24 * 365,
-    sameSite: "lax",
-  });
+  /* Only Set-Cookie when the value changes — every response used to emit
+     tn_locale and keep HTML uncacheable at the edge. */
+  const existing = request.cookies.get(LOCALE_COOKIE)?.value;
+  if (existing !== pathLocale) {
+    res.cookies.set(LOCALE_COOKIE, pathLocale, {
+      path: "/",
+      maxAge: 60 * 60 * 24 * 365,
+      sameSite: "lax",
+    });
+  }
   return res;
 }
 

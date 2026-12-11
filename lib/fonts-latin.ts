@@ -62,5 +62,6 @@ export const oswald = localFont({
   variable: "--font-oswald",
   display: "swap",
   adjustFontFallback: "Arial",
-  preload: true,
+  /* Not LCP on FA (Yekan owns display); EN hero discovers it via CSS. */
+  preload: false,
 });
